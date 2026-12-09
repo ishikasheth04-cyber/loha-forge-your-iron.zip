@@ -1,0 +1,14 @@
+{
+  "name": "loha-forge-your-iron",
+  "version": "0.3.0",
+  "description": "LOHA: Forge Your Iron, a self-paced 90-day game for anaemia testing, care follow-up and iron-smart eating. Playable prototype.",
+  "type": "module",
+  "private": true,
+  "engines": { "node": ">=18" },
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js",
+    "build:single": "node scripts/build-single.js",
+    "test": "node scripts/smoke-test.js"
+  }
+}
