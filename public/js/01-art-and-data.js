@@ -66,13 +66,63 @@ const STORE=[
  {id:'book',n:'Book and Stationery',d:'Rs 150 voucher',p:400,r:1,real:1,ic:'BS',bg:'#FFF2CC',c:'#8A5F00'},
  {id:'movie',n:'Movie Night',d:'Rs 100 off a movie ticket',p:500,r:2,real:1,ic:'MV',bg:'#ECE8F3',c:'#5A4E72'},
  {id:'sports',n:'Sports Kit',d:'Rs 200 voucher',p:700,r:2,real:1,ic:'SK',bg:'#D9F2EE',c:'#1F8F85'}];
+/* Quiz banks: four options, answers in varied positions, applied questions rather than recall. Never about test values. */
 const Q={
- iron101:{t:'Iron 101',pass:4,qs:[['Which of these is a common sign of anaemia?',['Feeling tired and breathless','Sneezing','Itchy eyes'],0],['Who can get anaemia?',['Only women','Anyone: men, women and children','Only older people'],1],['What helps your body take in iron from food?',['Vitamin C, like lemon or amla','Tea with the meal','Skipping breakfast'],0],['How long should chai wait after a meal?',['About an hour','No wait needed','Five minutes'],0],['Who tells you what your blood test means?',['A doctor','The game','A friend'],0]]},
- helpnow:{t:'Help Now quiz',pass:3,qs:[['Chest pain while resting means...',['See a doctor now','Wait a week','Drink chai'],0],['Fainting or nearly fainting means...',['Rest and ignore it','See a doctor now','Play a game'],1],['Very heavy bleeding means...',['See a doctor now','Eat more rajma','Sleep it off'],0],['Breathless even at rest means...',['It is normal','See a doctor now','Skip dinner'],1]]},
- myth:{t:'Myth Busters',pass:3,qs:[['"Men do not get anaemia."',['True','Myth'],1],['"Tiredness is always just stress."',['True','Myth: get tested'],1],['"Iron tablets are safe to take without advice."',['True','Myth: ask a doctor'],1],['"Lemon with dal helps iron."',['True','Myth'],0]]},
- mastery:{t:'Vajra Mastery Quiz',pass:5,qs:[['Best drink with an iron-rich meal?',['Lemon water','Chai','Coffee'],0],['Which plate packs the most iron?',['Rajma with palak','Plain rice','Biscuits'],0],['When is chai best?',['An hour after a meal','With the meal','Right before'],0],['A danger sign that needs a doctor now?',['Chest pain','Sleepy after lunch','A yawn'],0],['Who decides your medicine?',['Your doctor','The game','A friend'],0],['Which pairs iron with vitamin C?',['Poha with lemon','Chole with tea','Dal with coffee'],0]]}};
-const GYAAN=[['Men and teenagers get anaemia too, not only women.','Who can get anaemia?',['Only women','Anyone'],1],['Vitamin C from lemon, amla or tomato helps your body take in iron.','Which helps iron?',['Amla','Chai'],0],['Tea and coffee with meals reduce iron absorption.','When is chai best?',['With lunch','An hour after'],1],['Ragi, bajra, rajma and palak are iron-rich everyday foods.','Which is iron-rich?',['Ragi','White bread'],0],['Only a doctor can say what a blood test result means.','Who reads your report?',['A doctor','The app'],0],['Skipping breakfast makes it harder to eat enough iron in a day.','Breakfast helps because...',['More chances to eat iron','It does not'],0],['Til chikki is a tasty iron-rich snack.','Which snack has iron?',['Til chikki','Chips'],0]];
-const BOSSQ=[['Best drink with an iron-rich meal?',['Lemon water','Chai','Coffee'],0],['Which plate packs the most iron?',['Rajma with palak','Plain white rice','Biscuits and tea'],0],['Which means: see a doctor now?',['Chest pain','Sleepy after lunch','A mild yawn'],0],['When is the best time for chai?',['An hour after the meal','With the meal','Right before the meal'],0],['Which food adds vitamin C?',['Amla','Paneer','Rice'],0],['Who can get anaemia?',['Anyone','Only women','Only children'],0],['Which breakfast is iron-smart?',['Ragi dosa with tomato chutney','Just tea','Nothing'],0],['Your doctor says retest in 8 weeks. You...',['Book it for that date','Skip it if you feel fine','Retest tomorrow'],0]];
+ iron101:{t:'Iron 101',pass:6,qs:[
+  ['Which of these is NOT a common sign of low iron?',['Craving ice or chalk','Spoon-shaped nails','Itchy, watery eyes','Breathless on stairs'],2],
+  ['Who in India is at risk of anaemia?',['Only pregnant women','Only girls after their periods start','Anyone: men, women, teens and children','Only people who look pale'],2],
+  ['Asha eats rajma for lunch. What helps her body take in the most iron from it?',['A glass of milk with it','Chai straight after','Lemon or tomato with it','A biscuit for dessert'],2],
+  ['Iron from which food is taken in most easily by the body?',['Palak','Chicken liver','Rice','Wheat roti'],1],
+  ['Why should chai or coffee wait about an hour after an iron-rich meal?',['They add sugar','They block some iron from being taken in','They make food spicy','They have no effect'],1],
+  ['Sprouting or fermenting dal and grains...',['Removes all their iron','Helps the body take in more iron','Only changes the taste','Adds calories only'],1],
+  ['You feel tired every day. What is the only way to know if it is anaemia?',['Count your symptoms','Check the colour of your nails','A blood test read by a doctor','Ask the game'],2],
+  ['Which cooking habit can add a little iron to food?',['Cooking in an iron kadhai','Cooking in a non-stick pan','Boiling food twice','Adding extra salt'],0]]},
+ helpnow:{t:'Help Now quiz',pass:5,qs:[
+  ['Which of these needs a doctor NOW (call 108)?',['Tired after a long day','Chest pain while resting','A mild headache after exams','Sleepy after lunch'],1],
+  ['Your friend nearly faints while standing in class. Best first step?',['Give them chai and carry on','Help them lie down and get urgent medical help','Tell them to skip dinner','Wait until next week'],1],
+  ['Which kind of breathlessness is a danger sign?',['After running up four floors','After a game of cricket','Breathless even when sitting still','After climbing a hill'],2],
+  ['Bleeding during a period soaks a pad every hour for several hours. This means...',['It is normal, wait it out','See a doctor now','Eat more rajma tonight','Take a double dose of anything at home'],1],
+  ['When you answer yes to a danger sign in LOHA, what happens?',['You lose XP','The game pauses and shows how to get urgent care','Nothing changes','Your streak resets'],1],
+  ['India\'s free emergency ambulance number is...',['100','101','108','112 only for fire'],2]]},
+ myth:{t:'Myth Busters',pass:5,qs:[
+  ['"Men and boys do not get anaemia."',['True','Myth: anyone can get it'],1],
+  ['"Eating lots of gud (jaggery) alone will fix anaemia."',['True','Myth: get tested and follow your doctor'],1],
+  ['"Palak is so iron-rich that nothing else is needed."',['True','Myth: palak iron is not taken in easily; mix foods and add vitamin C'],1],
+  ['"If you feel better, you can stop your doctor\'s plan early."',['True','Myth: follow the doctor\'s plan and retest date'],1],
+  ['"Amla, guava and lemon help your body use iron from plant foods."',['True','Myth'],0],
+  ['"Tiredness is always just stress."',['True','Myth: it can be anaemia; a test tells'],1]]},
+ mastery:{t:'Vajra Mastery Quiz',pass:7,qs:[
+  ['Which plate is the most iron-smart?',['Poha with chai','Rajma, bajra roti and kachumber with lemon','Plain rice and papad','Bread with jam'],1],
+  ['Milk with an iron-rich meal...',['Helps iron a lot','Can reduce how much iron you take in','Has no effect at all','Replaces vitamin C'],1],
+  ['Which of these is a vitamin C food?',['Paneer','Guava','Rice','Peanuts'],1],
+  ['Besides low iron, which can also cause anaemia?',['Too much water','Low folate or vitamin B12','Eating fruit','Sleeping early'],1],
+  ['Worm infections can cause anaemia because they...',['Add iron','Make you lose blood and iron','Improve appetite','Have no link'],1],
+  ['You forgot your plan yesterday. What do you do?',['Take double today','Stop the plan','Carry on as advised and ask your doctor or pharmacist if unsure','Wait for symptoms'],2],
+  ['Who decides when you retest?',['Your doctor','A friend','The game','No one'],0],
+  ['Which of these is a garden-cress seed rich in iron, used in laddoos?',['Halim (aliv)','Sabudana','Saunf','Ajwain'],0]]}};
+/* Gyaan Cards: a fact, then a question that applies it (the answer is not in the fact word for word). */
+const GYAAN=[
+ ['Men and teenagers get anaemia too, not only women.','Ravi, 17, is tired and breathless on stairs. What should he do?',['Ignore it: boys do not get anaemia','Get a blood test','Drink more chai'],1],
+ ['Vitamin C from lemon, amla, guava or tomato helps your body take in iron from plant foods.','Which dinner is most iron-smart?',['Dal and rice with chai','Dal, rice and tomato kachumber','Rice and papad'],1],
+ ['Tea and coffee with meals reduce how much iron you take in.','You love chai. When is the best time for it after lunch at 1 pm?',['1:05 pm','1:30 pm','2:15 pm'],2],
+ ['Ragi, bajra, rajma, chole and sprouts are iron-rich everyday foods.','Which swap adds the most iron?',['White bread to ragi roti','Rice to more rice','Chai to coffee'],0],
+ ['Only a doctor can say what a blood test result means.','A friend says your report looks "fine". You...',['Skip the doctor','Show it to your doctor','Post it online'],1],
+ ['Skipping breakfast makes it harder to eat enough iron in a day.','Which nashta is most iron-smart?',['Just chai','Ragi dosa with tomato chutney','Biscuits'],1],
+ ['Iron from meat, fish and eggs is taken in more easily than iron from plants.','For a vegetarian, what makes plant iron work harder?',['Vitamin C foods at the same meal','Tea with the meal','Skipping meals'],0]];
+/* Boss and Flash Raid pool: twelve harder questions, four options each. */
+const BOSSQ=[
+ ['Which drink is best WITH an iron-rich meal?',['Chai','Coffee','Nimbu pani','Milk'],2],
+ ['Which plate packs the most iron?',['Plain rice and curd','Rajma with palak and lemon','Biscuits and tea','Bread and butter'],1],
+ ['Which of these means: see a doctor now?',['Sleepy after lunch','A yawn in class','Fainting','Mild hunger'],2],
+ ['Chai is best...',['With the meal','Right before the meal','About an hour after the meal','Instead of the meal'],2],
+ ['Which food has the most vitamin C?',['Paneer','Amla','Rice','Peanuts'],1],
+ ['Which helps your body take in more iron from dal?',['Soaking or sprouting','Adding tea','Overcooking it twice','Adding sugar'],0],
+ ['Which breakfast is iron-smart?',['Just tea','Bread and jam','Ragi dosa with tomato chutney','Nothing'],2],
+ ['Your doctor says retest in 8 weeks. You...',['Retest tomorrow','Skip it if you feel fine','Book it for that date','Wait a year'],2],
+ ['Craving ice, clay or chalk can be a sign of...',['Low iron','Too much iron','A cold','Nothing'],0],
+ ['Heavy periods can lead to anaemia because...',['They add iron','Blood and iron are lost each month','They cause sleep','They have no link'],1],
+ ['Which pair works best together for iron?',['Chole and amla chutney','Dal and coffee','Palak and chai','Rajma and milk tea'],0],
+ ['Which can cause anaemia besides low iron in food?',['Worm infections','Drinking water','Eating fruit','Exercise'],0]];
 const SAFE=['10-minute walk after lunch','Add a green to dinner','Water before chai','Swap biscuits for til chikki','Try a new dal this week'];
 const ADVICE=[['none','No follow-up needed'],['visit','Come back for a visit'],['tests','More tests needed'],['plan','A prescribed plan']];
 const todayUTC=()=>{const n=new Date();return Date.UTC(n.getFullYear(),n.getMonth(),n.getDate())};
@@ -88,7 +138,7 @@ const fresh=()=>({v:2,scr:'intro',introI:0,tab:'forge',name:'',col:'#E0570B',ple
  d:{plate:false,nashta:false,gyaan:false,bonus:false,meals:{},plan:false,rule:'',gyaanI:0,nashtaAm:false},
  w:{target:3,set:false,forges:0,boss:null,energy:false,family:false,selfCoins:0,fog:0,rule:false,idea:'',ideaWeek:0,thali:0},
  camp:{m:new Date().getMonth(),done:[],finished:0},chai:null,chestIn:4,disc:0,owned:{},equip:'',claims:{},badges:{},inbox:[],unread:0,banner:null,queue:[],
- quiz:null,boss:null,flash:null,sheet:'',codeFor:'',myQuest:'',fame:false,hist:{},pending:[],away:false,comeback:false,campChest:0,mastery:false,masterWin:false,lastRank:0,qtab:'days'});
+ quiz:null,boss:null,flash:null,sheet:'',codeFor:'',myQuest:'',fame:false,hist:{},pending:[],away:false,comeback:false,campChest:0,mastery:false,masterWin:false,lastRank:0,qtab:'days',ledger:[],earn:{care:[0,0],habit:[0,0],learn:[0,0]}});
 let S;try{S=JSON.parse(localStorage.getItem(KEY))||fresh()}catch(e){S=fresh()}
 if(!S||S.v!==2)S=fresh();
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};

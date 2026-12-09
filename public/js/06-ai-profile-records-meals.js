@@ -30,6 +30,10 @@ const fmtD=(ms)=>{const d=new Date(ms);return d.getDate()+' '+MONTHS[d.getMonth(
 const aiNote=()=>AI.mode?`<span class="rw" style="background:var(--tealt);color:var(--teal)">AI check on</span>`:`<span class="rw" style="background:#F3EEE6;color:var(--mut)">AI check offline</span>`;
 
 /* ---------- personal information ---------- */
+/* Height and weight are stored in cm and kg; shown in the unit the player picked, with the other unit alongside. Never scored. */
+const cmToFtIn=(cm)=>{const t=(+cm)/2.54;let f=Math.floor(t/12),i=Math.round((t-f*12)*10)/10;if(i>=12){f++;i=0}return [f,i]};
+const fmtHeight=(cm)=>{const[f,i]=cmToFtIn(cm);return `${Math.round(+cm)} cm · ${f} ft ${i} in`};
+const fmtWeight=(kg)=>`${Math.round(+kg*10)/10} kg · ${Math.round(+kg*2.20462)} lbs`;
 sc.profile=()=>{const p=S.P;const a=ageNow();const onb=!S.pledge;
  const ageMsg=a===null?'':a<14?'<b style="color:var(--red)">LOHA is for ages 14 and up.</b> Please ask a doctor about care for younger children.':a<18?'<b style="color:var(--fogk)">Under 18: Junior mode turns on.</b> A parent or guardian gives consent and gets care reminders.':'Adult mode.';
  const mism=p.dob&&p.age&&Math.abs(ageNow()-(+p.age))>0;
@@ -42,8 +46,12 @@ sc.profile=()=>{const p=S.P;const a=ageNow();const onb=!S.pledge;
  <div class="g2"><label><b>Birthday</b><input class="f" type="date" id="dob" value="${esc(p.dob)}" max="${new Date().toISOString().slice(0,10)}" style="margin-top:6px"></label>
  <label><b>Age</b><input class="f" id="ageIn" inputmode="numeric" maxlength="3" value="${esc(p.dob?String(ageNow()):p.age)}" placeholder="Years" ${p.dob?'readonly':''} style="margin-top:6px"></label></div>
  <div class="mut" id="ageMsg">${ageMsg}${mism?' Your typed age and birthday do not match; we used your birthday.':''}${p.dob?' Age is worked out from your birthday.':''}</div>
- <div class="g2"><label><b>Height</b> <span class="mut">optional</span><input class="f" id="ht" inputmode="decimal" maxlength="5" value="${esc(p.height)}" placeholder="cm" style="margin-top:6px"></label>
- <label><b>Weight</b> <span class="mut">optional</span><input class="f" id="wt" inputmode="decimal" maxlength="5" value="${esc(p.weight)}" placeholder="kg" style="margin-top:6px"></label></div>
+ <div><div class="row"><b class="sp">Height</b><span class="mut">optional</span></div><div class="tabs" style="grid-template-columns:1fr 1fr;margin-top:6px">${[['cm','cm'],['ftin','ft + in']].map(u=>`<button class="${(p.hu||'cm')===u[0]?'on':''}" ${A('hu',u[0])} aria-pressed="${(p.hu||'cm')===u[0]}">${u[1]}</button>`).join('')}</div>
+ ${(p.hu||'cm')==='cm'?`<input class="f" id="ht" inputmode="decimal" maxlength="5" value="${esc(p.height)}" placeholder="cm, e.g. 160" aria-label="Height in centimetres" style="margin-top:6px">`:`<div class="g2" style="margin-top:6px"><input class="f" id="htFt" inputmode="numeric" maxlength="1" value="${p.height?cmToFtIn(p.height)[0]:''}" placeholder="ft" aria-label="Height, feet"><input class="f" id="htIn" inputmode="decimal" maxlength="4" value="${p.height?cmToFtIn(p.height)[1]:''}" placeholder="in" aria-label="Height, inches"></div>`}
+ ${p.height?`<div class="mut" style="margin-top:4px">${fmtHeight(p.height)}</div>`:''}</div>
+ <div><div class="row"><b class="sp">Weight</b><span class="mut">optional</span></div><div class="tabs" style="grid-template-columns:1fr 1fr;margin-top:6px">${[['kg','kg'],['lb','lbs']].map(u=>`<button class="${(p.wu||'kg')===u[0]?'on':''}" ${A('wu',u[0])} aria-pressed="${(p.wu||'kg')===u[0]}">${u[1]}</button>`).join('')}</div>
+ <input class="f" id="wt" inputmode="decimal" maxlength="5" value="${p.weight?((p.wu||'kg')==='kg'?p.weight:String(Math.round(p.weight*2.20462*10)/10)):''}" placeholder="${(p.wu||'kg')==='kg'?'kg, e.g. 52':'lbs, e.g. 115'}" aria-label="Weight in ${(p.wu||'kg')==='kg'?'kilograms':'pounds'}" style="margin-top:6px">
+ ${p.weight?`<div class="mut" style="margin-top:4px">${fmtWeight(p.weight)}</div>`:''}</div>
  <p class="mut" style="margin:0">Height and weight are only kept to share with your doctor if you choose.</p></div>
  ${onb?`<div><b>Your forge colour</b><div class="row" style="margin-top:6px">${['#E0570B','#D93A45','#1F8F85','#5A4E72','#F2B632'].map(c=>`<button ${A('col',c)} aria-label="Colour ${c}" aria-pressed="${S.col===c}" style="width:44px;height:44px;border-radius:50%;border:3px solid ${S.col===c?'#2A2233':'#fff'};background:${c}"></button>`).join('')}</div></div>`:''}
  <button class="btn e" ${A('profileSave')}>${onb?'Continue':'Save'}</button>`};
@@ -109,8 +117,8 @@ Return: {"is_medical_document":bool,"document_type":"lab report|prescription|dis
   else if(kind==='report'&&done(17)&&!done(18)&&!(dt>(S.firstTest||0))){rec.status='review';rec.why.push('This is not newer than your first test, so it cannot count as the retest.')}
   else{rec.status='verified';rec.why.push(`Your own report, dated ${d} (${ageDays} days ago).`)}
   if(rec.status==='verified'&&kind==='report'){
-   if(!done(4)&&done(3)){S.firstTest=dt;task(4);S.testDay=S.day;S.resultDay=S.day+1;gain(300,30);rec.why.push('Task T4 done: test verified by report.');iggyLine('Report verified! Your doctor will explain it; record their advice next.')}
-   else if(done(17)&&!done(18)&&dt>(S.firstTest||0)){task(18);gain(300,30);rec.why.push('Task T18 done: retest verified by report.')}
+   if(!done(4)&&done(3)){S.firstTest=dt;task(4);S.testDay=S.day;S.resultDay=S.day+1;gain(300,30,{why:['Blood test (verified report)','care']});rec.why.push('Task T4 done: test verified by report.');iggyLine('Report verified! Your doctor will explain it; record their advice next.')}
+   else if(done(17)&&!done(18)&&dt>(S.firstTest||0)){task(18);gain(300,30,{why:['Retest (verified report)','care']});rec.why.push('Task T18 done: retest verified by report.')}
   }
  }catch(e){rec.status='offline';rec.why.push('Could not run the check ('+(e.message||'error')+'). Saved; try again later.')}
  finishUpload(rec);
@@ -159,10 +167,13 @@ function programHTML(){const d=S.day;const ph=[['Days 1 to 14','Spot It','Get te
 
 /* ---------- actions ---------- */
 const readProfile=()=>{const v=(id)=>{const e=document.getElementById(id);return e?e.value.trim():null};const n=v('nm');if(n!==null)S.name=n;const P=S.P;
- const d=v('dob');if(d!==null)P.dob=d;const a=v('ageIn');if(a!==null&&!P.dob)P.age=a.replace(/\D/g,'');const h=v('ht');if(h!==null)P.height=h.replace(/[^\d.]/g,'');const w=v('wt');if(w!==null)P.weight=w.replace(/[^\d.]/g,'');const g=v('gOther');if(g!==null)P.genderOther=g;
+ const d=v('dob');if(d!==null)P.dob=d;const a=v('ageIn');if(a!==null&&!P.dob)P.age=a.replace(/\D/g,'');const num=(x)=>{const n=parseFloat(String(x).replace(/[^\d.]/g,''));return isNaN(n)?null:n};
+ const h=v('ht');if(h!==null){const n=num(h);P.height=n===null?'':String(Math.round(n*10)/10)}
+ const hf=v('htFt'),hi=v('htIn');if(hf!==null||hi!==null){const f=num(hf),i=num(hi);P.height=(f===null&&i===null)?'':String(Math.round(((f||0)*12+(i||0))*2.54*10)/10)}
+ const w=v('wt');if(w!==null){const n=num(w);P.weight=n===null?'':String(Math.round((P.wu==='lb'?n/2.20462:n)*10)/10)}const g=v('gOther');if(g!==null)P.genderOther=g;
  const pn=v('pn');if(pn!==null)P.pName=pn;const pp=v('pp');if(pp!==null)P.pPhone=pp.replace(/\D/g,'');const so=v('symO');if(so!==null)S.symOther=so};
 const H2={
- gender:v=>{readProfile();S.P.gender=v},col:v=>{readProfile();S.col=v},
+ gender:v=>{readProfile();S.P.gender=v},hu:v=>{readProfile();S.P.hu=v},wu:v=>{readProfile();S.P.wu=v},col:v=>{readProfile();S.col=v},
  profileSave:()=>{readProfile();const a=ageNow();if(!S.name){toast('Add your name');return}if(!S.P.gender){toast('Choose an option for gender');return}if(a===null||isNaN(a)){toast('Add your birthday or age');return}if(a<14){toast('LOHA is for ages 14 and up');return}if(a>110){toast('Check your age');return}
   if(!S.pledge){go(junior()?'parent':'diet')}else{toast('Saved');if(junior()&&!S.P.approved)go('parent');else S.tab='me',go('me')}},
  pRel:v=>{readProfile();S.P.pRel=v},

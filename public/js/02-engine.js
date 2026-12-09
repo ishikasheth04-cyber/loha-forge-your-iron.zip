@@ -1,15 +1,16 @@
 /* LOHA: Forge Your Iron · 02-engine.js · see docs/ and CLAUDE.md */
 
 /* ---------- reward engine ---------- */
+let curAct=''; // the action being handled; labels rewards in the ledger (08-gamify.js)
 function gain(xp,coins=0,o={}){
  if(S.paused)return;
  const mult=1;
  let c=coins;
  if(o.self&&c>0){const room=Math.max(0,20-S.w.selfCoins);if(c>room){c=room;if(!o.quiet)toast('Weekly coin cap for self-logged quests reached')}S.w.selfCoins+=c}
  const r0=rankI();
- S.xp+=xp*mult;S.sxp+=xp*mult;S.coins+=c;
+ S.xp+=xp*mult;S.sxp+=xp*mult;S.coins+=c;logReward(xp*mult,c,o);
  if(o.fog)fog(o.fog);
- if(!o.quiet&&(xp||c))toast((xp?'+'+xp+' XP':'')+(xp&&c?' · ':'')+(c?'+'+c+' Iron Coin'+(c>1?'s':''):''));
+ if(!o.quiet&&(xp||c))toast({xp,c,why:(S.ledger[0]||{}).w||''});
  const r1=rankI();
  if(r1>r0){for(let r=r0+1;r<=r1;r++)queue({k:'rank',r})}
  checkAll();
@@ -60,7 +61,7 @@ function forgeCheck(){
  const d=S.d;
  if(d.plate&&d.nashta&&(d.gyaan||d.rule)&&!d.bonus){
   d.bonus=true;S.streak++;S.best=Math.max(S.best,S.streak);S.cnt.forge++;S.w.forges++;if(done(5))S.cnt.forgeSinceT5++;
-  gain(5,2,{self:true,fog:8});
+  gain(5,2,{self:true,fog:8,why:['Daily Forge complete','habit']});
   toast('Daily Forge done · Hot Streak '+S.streak+' days');
   iggyLine('Daily Forge done. The fire holds, Lohar.');
   S.chestIn--;
@@ -75,14 +76,14 @@ const meal=()=>{const k=S.slot;S.d.meals[k]=S.d.meals[k]||{};return S.d.meals[k]
 function tripleCheck(){
  const m=meal();
  if(m.plate&&m.nimbu&&m.chai&&!m.triple){
-  if(rankI()>=1){m.triple=true;S.cnt.triple++;gain(10,2,{self:true,fog:8});toast('Triple Strike! The fog shrinks');iggyLine('Iron, vitamin C and patience at one meal. That is a Triple Strike.')}
+  if(rankI()>=1){m.triple=true;S.cnt.triple++;gain(10,2,{self:true,fog:8,why:['Triple Strike','habit']});toast('Triple Strike! The fog shrinks');iggyLine('Iron, vitamin C and patience at one meal. That is a Triple Strike.')}
   else{m.triple=true;iggyLine('All three at one meal! Triple Strikes start paying at the Glow tier.')}
  }
 }
 function chaiDone(){
  if(!S.chai)return;const at=S.chai.slot;S.chai=null;S.cnt.chai++;
  const m=S.d.meals[at]||(S.d.meals[at]={});m.chai=true;
- gain(5,1,{self:true,fog:3});iggyLine('Chai time! Your iron got its full hour.');
+ gain(5,1,{self:true,fog:3,why:['Chai Countdown','habit']});iggyLine('Chai time! Your iron got its full hour.');
  notify('Chai time!','+5 XP. Enjoy it.','play');S.banner=null;
  if(S.slot===at)tripleCheck();
 }
@@ -116,7 +117,7 @@ function endDay(){
 }
 function endWeek(){
  const w=S.w;let msg='';
- if(w.set&&w.forges>=w.target){const x={3:40,5:60,7:80}[w.target];S.cnt.goals++;gain(x,5,{self:true,quiet:true});msg='Weekly Forge Goal met: +'+x+' XP, 5 coins.'}
+ if(w.set&&w.forges>=w.target){const x={3:40,5:60,7:80}[w.target];S.cnt.goals++;gain(x,5,{self:true,quiet:true,why:['Weekly Forge Goal','habit']});msg='Weekly Forge Goal met: +'+x+' XP, 5 coins.'}
  else if(w.set)msg='Weekly goal not met this time. No points lost. New week, new goal.';
  if(w.idea&&!S.badges.rule){badge('rule');msg+=' Your Rule Breaker idea was adopted!'}
  S.w={target:w.target,set:false,forges:0,boss:null,energy:false,family:false,selfCoins:0,fog:0,rule:false,idea:'',thali:0};
@@ -166,4 +167,4 @@ function simDay(){
  if(k===3&&S.camp.done.length<4){S.camp.done.push(S.camp.done.length);if(S.camp.done.length===4)campDone(true)}
  checkAll();
 }
-function campDone(q){S.camp.finished++;gain(150,50,{quiet:q,fog:10});S.sxp+=150;if(S.camp.m===7)badge('myth');if(rankI()>=2){const x=20+Math.floor(Math.random()*41);S.coins+=x;if(!q)toast('Campaign chest: +'+x+' coins')}}
+function campDone(q){S.camp.finished++;gain(150,50,{quiet:q,fog:10,why:['Monthly campaign','habit']});S.sxp+=150;if(S.camp.m===7)badge('myth');if(rankI()>=2){const x=20+Math.floor(Math.random()*41);S.coins+=x;if(!q)toast('Campaign chest: +'+x+' coins')}}

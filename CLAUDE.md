@@ -20,6 +20,7 @@ LOHA: Forge Your Iron is a playable prototype of a self-paced 90-day health game
 - Every interactive element carries `data-a="actionName"` and optional `data-v`. One delegated click handler calls `H[actionName](value)` then `render()`. Extra actions live in `H2` (file 06) and are merged with `Object.assign(H, H2)`.
 - Rewards always go through `gain(xp, coins, {self, fog, quiet})`, tasks through `task(n)`, badges through `badge(id)`. These queue celebrations (rank up, armour piece, badge, chest) in `S.queue`.
 - Time is simulated: `S.day` (programme day), `S.slot` (0 breakfast, 1 lunch, 2 dinner, 3 night). `advance()`, `endDay()` and `endWeek()` in `02-engine.js` run streaks, resets, reminders and weekly settlement.
+- Rewards are logged by `gain()` into `S.ledger` and `S.earn` (care, habit, learn) via `logReward` in `08-gamify.js`; pass `why:[label, kind]` in `gain`'s options when the reward is not tied to a tap. `08-gamify.js` loads last and starts the app.
 - AI: `askAI(prompt, imageBlobs)` in file 06 uses the Claude artifact `sample` capability when hosted on claude.ai, otherwise `POST /api/ai` on this server. Always handle `AI.mode === ''` (offline) with a working manual fallback.
 
 ## Product rules that must never break

@@ -14,6 +14,7 @@ function overlays(){
   h+=`<div class="ov c"><div class="modal" role="dialog" aria-label="Flash Raid"><span class="tag" style="color:var(--emb)">FLASH RAID · 30 SECONDS</span>${iggy(70)}<h2 class="s">${q[0]}</h2>${f.ans===null?q[1].map((o,i)=>`<button class="chip" style="width:100%;text-align:left;padding:12px" ${A('flashAns',i)}>${o}</button>`).join(''):`<p style="margin:0;font-weight:800;color:${f.ans===q[2]?'var(--teal)':'var(--red)'}">${f.ans===q[2]?'Correct! +5 XP and '+f.coins+' Iron Coins':'Not this time. The answer: '+q[1][q[2]]}</p><button class="btn" ${A('flashClose')}>Back to the forge</button>`}</div></div>`}
  if(S.queue.length){const m=S.queue[0];let b='';
   if(m.k==='rank'){const t=TIERS[m.r];if(m.r===2)S.disc=1;b=`<span class="tag" style="color:${t.c}">RANK UP</span><div style="width:110px;height:110px;border-radius:50%;background:${t.bg};display:grid;place-items:center">${iggy(84)}</div><h1 class="t">You're ${RANKS[m.r][0]}!</h1><p class="mut" style="margin:0">${RANKS[m.r][1]} · the ${t.n} tier is open</p><div class="card" style="width:100%;text-align:left"><span class="tag" style="color:var(--mut)">NEW CHALLENGES</span><div style="font-size:13px;margin-bottom:6px">${t.ch}</div><span class="tag" style="color:var(--mut)">REWARDS</span><div style="font-size:13px;margin-bottom:6px">${t.rw}</div><span class="tag" style="color:var(--mut)">PERKS</span><div style="font-size:13px">${t.pk}</div></div>`}
+  if(m.k==='reward'){const K=KIND[m.kind];b=`<span class="tag" style="color:${K[1]}">${m.kind==='care'?'CARE STEP COMPLETE':'BIG REWARD'}</span><div class="burst"><b>+${m.x}</b><span>XP</span></div>${m.c?`<div class="cnp" style="font-size:16px;padding:6px 14px">${coin} +${m.c} Iron Coins</div>`:''}<h1 class="t">${esc(m.w)}</h1><div class="card" style="width:100%;text-align:left;display:grid;gap:6px;font-size:13px"><div class="row"><span class="bn sm" style="--c:var(--red)">1</span><span class="sp">A real step, confirmed</span></div><div class="row"><span class="bn sm" style="--c:var(--goldk)">2</span><span class="sp">XP and coins added: ${S.xp.toLocaleString('en-IN')} XP total</span></div><div class="row"><span class="bn sm" style="--c:var(--emb)">3</span><span class="sp">${tasksDone()} of 20 armour tasks forged</span></div><div class="row"><span class="bn sm" style="--c:var(--teal)">4</span><span class="sp">${S.coins} coins to spend in the Loot Bazaar</span></div></div>`}
   if(m.k==='badge')b=`<span class="tag" style="color:var(--goldk)">BADGE EARNED</span><div style="width:100px;height:100px;border-radius:30px;background:var(--goldt);border:3px solid var(--gold);display:grid;place-items:center;font-size:30px;font-weight:800;color:var(--goldk)">${m.n.split(' ').map(w=>w[0]).join('').slice(0,2)}</div><h1 class="t">${m.n}</h1><p class="mut" style="margin:0">${m.d}</p>`;
   if(m.k==='piece'){const p=PIECES[m.a];b=`<span class="tag" style="color:var(--emb)">ACT ${m.a+1} COMPLETE · ${p[2].toUpperCase()}</span>${piece(p[0],1,130)}<h1 class="t">${p[1]} forged!</h1><p class="mut" style="margin:0">${['Real-world rewards are now open in the Loot Bazaar. Your care journey has begun.','Your care plan is on track. The fog is losing ground.','Iron-smart eating is a habit now. That is real strength.','Your Iron Armour is complete. Armour Day awaits.'][m.a]}</p>`}
   if(m.k==='chest'){b=m.r?`<span class="tag" style="color:var(--fogk)">MYSTERY CHEST</span><div style="font-size:60px">✦</div><h1 class="t">${m.r}</h1><p class="mut" style="margin:0">Chests open after a random 3 to 6 Daily Forges.</p>`:`<span class="tag" style="color:var(--fogk)">MYSTERY CHEST</span><svg width="120" height="100" viewBox="0 0 120 100" aria-hidden="true"><rect x="10" y="40" width="100" height="54" rx="10" fill="#8B5A2B"/><path d="M10 50Q10 14 60 14T110 50z" fill="#A86E37"/><rect x="52" y="44" width="16" height="20" rx="4" fill="#F2B632"/></svg><h1 class="t">A chest appeared!</h1><p class="mut" style="margin:0">Your Daily Forges earned a surprise.</p><button class="btn g" ${A('chestOpen')}>Open it</button>`}
@@ -28,17 +29,18 @@ function overlays(){
 const phone=document.getElementById('phone');
 phone.innerHTML='<div id="app" style="position:absolute;inset:0;display:flex;flex-direction:column"></div><div class="toasts" id="tl"></div><div class="conf" id="cf"></div>';
 const app=document.getElementById('app'),tl=document.getElementById('tl'),cf=document.getElementById('cf');
-let lastQ='';
+let lastQ='',prevXP=-1;
 function render(){
  const full=isFull();
- const sb=`<div class="sb"><span>${SLOTS[S.slot][1].replace(' ','')}</span><span>${dLabel()}</span></div>`;
+ const sb=`<div class="sb"><span>${SLOTS[S.slot][1].replace(' ','')}</span><span>Day ${S.day} of 90 · ${dLabel()}</span></div>`;
  const pz=S.paused?`<div class="paused"><span class="sp">Game paused. Please see a doctor now.</span><button class="btn sm" style="background:#fff;color:var(--red)" ${A('resume')}>I'm safe · resume</button></div>`:'';
  const body=(sc[S.scr]||sc.forge)();
- app.innerHTML=sb+pz+(full?(['profile','parent','diet','symptoms'].includes(S.scr)?'<div class="full">'+body+'</div>':body):topbar()+`<div class="body" id="bd">${body}</div>`+navbar())+overlays();
+ app.innerHTML=sb+pz+(full?(['profile','parent','diet','symptoms'].includes(S.scr)?'<div class="full">'+body+'</div>':body):topbar()+hud()+`<div class="body" id="bd">${body}</div>`+navbar())+overlays();
  if(S.scr==='armour'||S.scr==='welcome'||!full){}
- while(tl.children.length>2)tl.firstChild.remove();while(toasts.length>3)toasts.shift();while(toasts.length){const d=document.createElement('div');d.className='toast';d.textContent=toasts.shift();tl.appendChild(d);setTimeout(()=>d.remove(),2700)}
+ while(tl.children.length>2)tl.firstChild.remove();while(toasts.length>3)toasts.shift();while(toasts.length){const t=toasts.shift();const d=document.createElement('div');if(typeof t==='object'){d.className='toast rt';d.innerHTML=(t.xp?`<span class="xpp">+${t.xp} XP</span>`:'')+(t.c?`<span class="cnp">${coin}+${t.c}</span>`:'')+(t.why?`<span>${esc(t.why)}</span>`:'')}else{d.className='toast';d.textContent=t}tl.appendChild(d);setTimeout(()=>d.remove(),2700)}
+ const xb=document.querySelector('.hud');if(xb&&S.xp>prevXP&&prevXP>=0){xb.classList.add('bump')}prevXP=S.xp;
  const q=S.queue[0];const id=q?JSON.stringify(q):'';
- if(q&&id!==lastQ&&(q.k==='rank'||q.k==='piece'||q.k==='badge')){confetti()}
+ if(q&&id!==lastQ&&(q.k==='rank'||q.k==='piece'||q.k==='badge'||q.k==='reward')){confetti()}
  lastQ=id;
  renderPanel();save();
 }
@@ -48,15 +50,25 @@ function renderPanel(){
  const nc=!S.pledge?{t:'Set up your Lohar',s:'About you, food, symptoms, pledge, then Iron 101'}:nextCare();
  const r=rankI();
  const names=['Create your Lohar (profile, diet, symptoms)','Pass Iron 101','Book a test','Test Code','Doctor Code + advice',S.path==='prev'?'Myth Busters quiz':'Ask-the-doctor card',S.path==='prev'?'14 Daily Forges':'Clinic Code',S.path==='prev'?'3 Thali plates':'Plan reminders',S.path==='prev'?'2 Energy Check-ins':'7 Plan Checks','Help Now quiz','First Iron Plate','21 Chai Countdowns','30 Nimbu Hits','3 Thali Remixes','5 Triple Strikes','4 Weekly Goals',S.path==='prev'?'Monthly campaign':'Book retest',S.path==='prev'?'Master Boss':'Retest Code',S.path==='prev'?'Mastery Quiz':'Review Doctor Code','Armour Day'];
- document.getElementById('panel').innerHTML=`<div class="pcard"><h2>Play the whole year</h2><p>This is a working prototype. Use the phone like a real user; use these controls to move time.</p>
+ const nxTxt=!S.pledge?'Create a demo Lohar and seal the pledge':nc?(nc.t===0?'Play a week of daily habits for Act 3':nc.wait?'Move time to: '+(nc.ti||nc.t):(nc.ti||nc.t)):done(20)?'All done':'Armour Day';
+ document.getElementById('panel').innerHTML=`<div class="pcard"><h2>Play the whole 90 days</h2><p>A working prototype. Use the phone like a real player, or let these controls move you forward.</p>
  <div class="clock" style="margin-top:10px">Day ${S.day} of 90 · ${dLabel()}</div><p>${SLOTS[S.slot][1]} · ${S.slot<3?SLOTS[S.slot][0]+' Power Hour open':'Night: Plan Check and streak reminder'} · Week ${week()}</p>
- <div class="dgrid"><button class="dbtn main" ${A('pAdv')}>Next: ${S.slot<3?SLOTS[S.slot+1][0]:'tomorrow'} →</button><button class="dbtn" ${A('pDay')}>Skip to tomorrow</button><button class="dbtn" ${A('pWeek')}>Fast-forward a week of play</button><button class="dbtn" ${A('jumpFri')}>Jump to Friday</button><button class="dbtn" ${A('pQuiet')}>7 quiet days</button><button class="dbtn" ${A('pReset')}>${S.confirmReset?'Tap again to reset':'Start over'}</button></div>
- <p class="sample">"Fast-forward" plays a typical engaged week for you (5 Daily Forges, chai waits, a boss win). Care steps always need you: book, enter codes, answer quizzes.</p></div>
+ <button class="dbtn main big" style="width:100%;margin-top:10px" ${A('nextStep')}>Next step ▶<span>${esc(nxTxt)}</span></button>
+ <div class="dgrid"><button class="dbtn" ${A('pAdv')}>Next meal: ${S.slot<3?SLOTS[S.slot+1][0]:'breakfast'} →</button><button class="dbtn" ${A('pDay')}>Next day →</button><button class="dbtn" ${A('pWeek')}>Fast-forward a week</button><button class="dbtn" ${A('jumpFri')}>Jump to Friday</button><button class="dbtn" ${A('pQuiet')}>7 quiet days</button><button class="dbtn" ${A('demo')}>Load mid-game demo</button><button class="dbtn" style="grid-column:1/-1" ${A('pReset')}>${S.confirmReset?'Tap again to reset':'Start over'}</button></div>
+ <p class="sample">"Next step" plays the next real step for you (booking, codes, quizzes, or a week of habits when that is what is left). "Mid-game demo" jumps to day 38 with 11 tasks done and a 12-day Hot Streak.</p></div>
  <div class="pcard"><h2>Next step</h2><p><b style="color:var(--ink)">${nc?(nc.ti||nc.t):'All care steps done'}</b>${nc?' · '+nc.s:''}</p>
  <div class="stats"><div><strong>${S.xp.toLocaleString('en-IN')}</strong><span>XP · ${RANKS[r][0]}</span></div><div><strong>${S.coins}</strong><span>Iron Coins</span></div><div><strong>${S.streak}</strong><span>Hot Streak</span></div><div><strong>${seasonTier()}/30</strong><span>Season tier</span></div><div><strong>${Object.keys(S.badges).length}/17</strong><span>Badges</span></div><div><strong>${tasksDone()}/20</strong><span>Armour tasks</span></div></div></div>
  <div class="pcard"><h2>Journey: 20 armour tasks</h2><ul class="jl">${names.map((n,i)=>`<li><b>T${i+1}</b><span class="${done(i+1)?'ok':''}">${done(i+1)?'✓ ':''}${n}</span></li>`).join('')}</ul><p class="sample">Demo codes: type any 6 letters or numbers. Data stays in this browser only. All people and results are fictional.</p></div>`;
 }
 
+function applyCode(t){
+if(t===4){task(4);S.firstTest=Date.now();S.testDay=S.day;S.resultDay=S.day+1;gain(300,30);iggyLine('Sample given! Your result will be ready tomorrow.')}
+  if(t===5){S.advice=S.advIn;S.path=S.advIn==='none'?'prev':'follow';if(S.advIn==='plan')S.prescribed=true;task(5);gain(100,10);iggyLine(S.path==='prev'?'Good news to build on. Your Chestplate comes through prevention quests.':'Your doctor wants to see you again. Let\'s prepare for that visit.')}
+  if(t===7){task(7);if(S.prescribed!==true)S.prescribed=S.rxIn==='yes';gain(300,30);iggyLine(S.prescribed?'Visit done. Set reminders for your doctor\'s plan next.':'Visit done. No plan needed: one step closer.')}
+  if(t===18){task(18);gain(300,30);iggyLine('Retest done. Now review it with your doctor.')}
+  if(t===19){task(19);gain(100,10);iggyLine('Reviewed with your doctor. One last step: Armour Day.')}
+ checkAll();
+}
 /* ---------- actions ---------- */
 const go=(s)=>{if(s==='care')S.actView=null;S.scr=s;S.sheet='';const b=document.getElementById('bd');if(b)b.scrollTop=0};
 const shuffle=(a)=>a.map(x=>[Math.random(),x]).sort((p,q)=>p[0]-q[0]).map(x=>x[1]);
@@ -81,13 +93,8 @@ const H={
  adv:v=>{S.advIn=v},rx:v=>{S.rxIn=v},
  codeDone:()=>{const t=+S.codeFor;const c=(document.getElementById('code').value||'').toUpperCase().replace(/[^A-Z0-9]/g,'');if(c.length<6){toast('Enter the 6-character code from your slip');return}
   if(S.usedCodes&&S.usedCodes.includes(c)){toast('That code was already used. Each code works once.');return}
-  S.usedCodes=(S.usedCodes||[]).concat(c);
-  if(t===4){task(4);S.firstTest=Date.now();S.testDay=S.day;S.resultDay=S.day+1;gain(300,30);iggyLine('Sample given! Your result will be ready tomorrow.')}
-  if(t===5){S.advice=S.advIn;S.path=S.advIn==='none'?'prev':'follow';if(S.advIn==='plan')S.prescribed=true;task(5);gain(100,10);iggyLine(S.path==='prev'?'Good news to build on. Your Chestplate comes through prevention quests.':'Your doctor wants to see you again. Let\'s prepare for that visit.')}
-  if(t===7){task(7);if(S.prescribed!==true)S.prescribed=S.rxIn==='yes';gain(300,30);iggyLine(S.prescribed?'Visit done. Set reminders for your doctor\'s plan next.':'Visit done. No plan needed: one step closer.')}
-  if(t===18){task(18);gain(300,30);iggyLine('Retest done. Now review it with your doctor.')}
-  if(t===19){task(19);gain(100,10);iggyLine('Reviewed with your doctor. One last step: Armour Day.')}
-  checkAll();go('care')},
+  S.usedCodes=(S.usedCodes||[]).concat(c);applyCode(t);go('care')},
+
  askQ:v=>{v=+v;S.askQs=S.askQs.includes(v)?S.askQs.filter(x=>x!==v):S.askQs.concat(v).slice(-3)},
  askDone:()=>{task(6);toast('Card saved. Show it at your visit.');go('care')},
  planCheck:v=>{if(S.d.plan)return;S.d.plan=true;S.cnt.plan++;gain(5,0,{fog:4});iggyLine(v==='Took it'?'Noted. Steady, Lohar.':'Thanks for being honest. Same 5 XP, always.');checkAll()},
@@ -113,8 +120,8 @@ const H={
  family:()=>{S.w.family=true;gain(40,0,{self:true});badge('family')},
  camp:v=>{if(S.camp.done.includes(+v))return;S.camp.done.push(+v);if(S.camp.done.length===4){campDone(false);toast('Campaign complete: +150 XP, 50 coins');checkAll()}},
  claim:v=>{if(S.claims[v])return;S.claims[v]=1;if(v==='coins50')S.coins+=50;if(v==='coins100')S.coins+=100;if(v==='bronze')S.owned.bronze=1;if(v==='seasonskin')S.owned.seasonskin=1;if(v==='basket')S.owned.basket=1;toast('Claimed: '+SEASON.find(s=>s[2]===v)[1])},
- bossStart:()=>{S.boss={hp:40,i:0,wrong:0,qs:shuffle([...BOSSQ.keys()])}},
- bossAns:v=>{const b=S.boss;const q=BOSSQ[b.qs[b.i%b.qs.length]];if(+v===q[2]){b.hp-=10;toast('Hit! 10 damage')}else{b.wrong++;toast('The Rakshas dodged!');setTimeout(()=>{const e=document.getElementById('bossart');if(e)e.classList.add('shake')},10)}b.i++;
+ bossStart:()=>{const mx=[50,60,60,70,70][rankI()];S.boss={hp:mx,max:mx,hearts:3,i:0,wrong:0,qs:shuffle([...BOSSQ.keys()])}},
+ bossAns:v=>{const b=S.boss;const q=BOSSQ[b.qs[b.i%b.qs.length]];if(+v===q[2]){b.hp-=10;toast('Hit! 10 damage')}else{b.wrong++;b.hearts=(b.hearts??3)-1;toast(b.hearts>0?'The Rakshas dodged! '+b.hearts+' heart'+(b.hearts>1?'s':'')+' left':'Out of hearts');if(b.hearts<=0){b.lost=true;return}setTimeout(()=>{const e=document.getElementById('bossart');if(e)e.classList.add('shake')},10)}b.i++;
   if(b.hp<=0){const r=rankI();S.boss=null;S.w.boss='won';S.cnt.boss++;if(r>=3)S.masterWin=true;gain(30,r>=3?6:3,{fog:15});if(b.wrong===0)badge('slayer');iggyLine('The Rakshas is down! The fog thins.');checkAll()}},
  jumpFri:()=>{if(wd()===4&&S.slot<3){toast('It is already Friday');return}do{S.slot=3;endDay()}while(wd()!==4);S.banner=null;toast('Jumped to Friday');go('boss')},
  thPre:v=>{S.thPre=v},thPick:v=>{const[a,b]=v.split('|');S.th=S.th||{};S.th[a]=b},
@@ -134,7 +141,7 @@ const H={
  resume:()=>{S.paused=false;S.signs={};toast('Glad you are safe. Game resumed.')},
  mClose:()=>{const m=S.queue.shift();if(m&&m.k==='piece'&&m.a===3){S.tab='forge';go('armour')}},
  chestOpen:()=>{const m=S.queue[0];const x=Math.random();if(x<.6){const c=10+Math.floor(Math.random()*31);S.coins+=c;m.r='+'+c+' Iron Coins'}else if(x<.8){S.owned.ember=1;m.r='Ember avatar aura'}else{S.disc=1;m.r='10% off one store item'}},
- flashAns:v=>{const f=S.flash;f.ans=+v;if(+v===f.q[2]){S.coins+=f.coins;gain(5,0,{fog:3})}},
+ flashAns:v=>{const f=S.flash;f.ans=+v;if(+v===f.q[2]){gain(5,f.coins,{fog:3})}},
  flashClose:()=>{S.flash=null},
  bClose:()=>{S.banner=null},bOpen:v=>{S.banner=null;S.tab='forge';go(v)},
  bTaken:()=>{S.banner=null;H.planCheck('Took it')},bSnooze:()=>{S.banner=null;toast('Snoozed. One gentle follow-up in 2 hours if needed.')},
@@ -149,11 +156,10 @@ document.addEventListener('click',e=>{
  if(el.dataset.a==='closeSheet'&&e.target.closest('[data-stop]')&&!e.target.closest('button'))return;
  if(el.disabled)return;
  const f=H[el.dataset.a];if(!f)return;e.preventDefault();
- f(el.dataset.v);render();
+ curAct=el.dataset.a;f(el.dataset.v);render();curAct='';
 });
 document.addEventListener('input',e=>{if(e.target.id==='code'){S.codeIn=e.target.value;const b=document.querySelector('[data-a="codeDone"]');if(b){const t=+S.codeFor;b.disabled=!(e.target.value.replace(/[^A-Za-z0-9]/g,'').length>=6&&(t!==5||S.advIn)&&(t!==7||S.rxIn))}}if(e.target.id==='nm')S.name=e.target.value;if(e.target.id==='code')S.codeIn=e.target.value});
 setInterval(()=>{if(S.scr==='chai'&&S.chai){const left=Math.max(0,3600-Math.floor((Date.now()-S.chai.t0)/1000));if(left<=0){chaiDone();go('meal');render();return}const c=document.getElementById('clk');if(c)c.textContent=String(Math.floor(left/60)).padStart(2,'0')+':'+String(left%60).padStart(2,'0');const r=document.getElementById('ringc');if(r)r.setAttribute('stroke-dashoffset',(590.6*(1-left/3600)).toFixed(1))}},1000);
 function fit(){const w=document.getElementById('phwrap');if(innerWidth<=480){phone.style.transform='';phone.style.width='100vw';phone.style.height='100dvh';w.style.width='100vw';w.style.height='100dvh';return}
  phone.style.width='390px';phone.style.height='844px';const s=Math.min(1,(innerHeight-48)/864);phone.style.transform=`scale(${s})`;w.style.width=390*s+'px';w.style.height=844*s+'px'}
-addEventListener('resize',fit);fit();render();
 

@@ -10,7 +10,7 @@ Screen `profile` (onboarding step 1, editable later from Me).
 | Gender | Required: Female, Male, Prefer not to say, Other (optional free text). Drives the "Heavy periods" symptom option and period-related campaign copy. |
 | Birthday | Optional date picker, cannot be in the future. When set, age is worked out from it and the age field becomes read-only. |
 | Age | Typed in years when no birthday is given. If both exist and differ, the birthday wins and the user is told. |
-| Height (cm), weight (kg) | Optional. Private. Never used for scores, rankings, BMI or targets; kept only to share with a doctor if the user chooses. |
+| Height (cm or ft + in), weight (kg or lbs) | Optional. Stored in cm and kg, shown in the chosen unit with the other alongside. Private. Never used for scores, rankings, BMI or targets; kept only to share with a doctor if the user chooses. |
 | Forge colour | Onboarding only; cosmetic. |
 
 Age logic (live as the user types):

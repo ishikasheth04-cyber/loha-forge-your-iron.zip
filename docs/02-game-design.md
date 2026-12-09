@@ -45,6 +45,16 @@ Coins from self-reported actions are capped at 20 a week, so most real-world val
 | 4 Faulad (steel) | 6,000 | Furnace | Thali Lab week, Master Boss | Master Boss 6 coins, Master frame; 80 XP goal | Maratha Steel skin; create your own quest |
 | 5 Vajra (thunderbolt) | 9,000 | Vajra | Mastery Quiz | 300 XP; Vajra badge | Hall of Fame (opt-in, rank only); Health Champion certificate |
 
+## Reward visibility (the bridge)
+
+- A progress strip on every screen with the top bar: level, XP to the next rank, armour tasks and XP earned today (daily target 50 XP, display only).
+- The Rewards screen shows the bridge in four steps: real step, XP and coins, armour, rank and Season tiers, then real-world rewards; plus where XP came from (care, habits, learning), next unlocks, what each step earns, and a ledger of recent rewards.
+- Care steps worth 100 XP or more open a full reward card.
+
+## Quizzes and the Friday Boss
+
+Quizzes use four options and applied questions: Iron 101 pass 6 of 8, Help Now 5 of 6, Myth Busters 5 of 6, Mastery 7 of 8. The Boss has 50, 60 or 70 HP by tier and the player has 3 hearts; a wrong answer costs a heart and at zero the Boss escapes (retry, nothing lost).
+
 ## Streaks and recovery
 
 - **Hot Streak**: consecutive days with a full Daily Forge. Best streak is kept forever.

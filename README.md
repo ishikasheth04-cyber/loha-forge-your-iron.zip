@@ -45,6 +45,7 @@ public/js/04-screens-care-meals.js  Booking, codes, Ask card, plan, Power Hour, 
 public/js/05-screens-play.js Quests, Boss, Thali Lab, Bazaar, Me, Help Now, inbox, Welcome back, Armour Day
 public/js/06-ai-profile-records-meals.js  AI adapter, About you, consent, diet, symptoms, records, plate builder, photo AI, 90-day view
 public/js/07-render-actions.js Overlays, render loop, demo panel, all user actions
+public/js/08-gamify.js       Reward ledger, progress strip, Rewards screen (the bridge), mid-game demo, Next step; starts the app
 server.js                    Static server + Anthropic Messages API proxy
 docs/                        Product, game design, features, design system, screens, safety, data model, AI prompts, roadmap
 ```
