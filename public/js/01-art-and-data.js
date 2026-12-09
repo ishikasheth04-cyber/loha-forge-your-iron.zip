@@ -10,57 +10,57 @@ const fl=(c,anim)=>`<svg ${anim?'class="flame"':''} width="15" height="15" viewB
 const esc=(t)=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 
 /* ---------- game data (from the design guide) ---------- */
-const RANKS=[['Kachcha Loha','raw ore',0],['Tapta Loha','heated iron',1000],['Dhala Loha','cast iron',3000],['Faulad','steel',6000],['Vajra','thunderbolt',9000]];
+const RANKS=[['Raw Ore','just starting',0],['Heated Iron','warming up',1000],['Cast Iron','taking shape',3000],['Steel','strong and steady',6000],['Thunderbolt','unbreakable',9000]];
 const TIERS=[
- {n:'Spark',c:'#8A5F00',bg:'#FFF2CC',ch:'One Iron Plate, one Chai Countdown, Novice Boss',rw:'Standard XP and coins',pk:'Starter avatar set; Iggy guides every step'},
+ {n:'Spark',c:'#8A5F00',bg:'#FFF2CC',ch:'One Iron Plate, one Tea Timer, Novice Boss',rw:'Standard XP and coins',pk:'Starter avatar set; Iggy guides every step'},
  {n:'Glow',c:'#E0570B',bg:'#FFE6D5',ch:'Triple Strikes, Expert Boss, a Weekly Forge Goal of 5',rw:'+10 XP and 2 coins per Triple Strike; 60 XP weekly goal',pk:'Store tier 2 opens; Glow avatar aura; one extra Streak Freeze a month'},
- {n:'Blaze',c:'#D93A45',bg:'#FBE3E4',ch:'Five Daily Forges in a week, three Chai Countdowns in a day',rw:'Campaign chest of 20 to 60 coins',pk:'Store tier 3 opens; 10% off one store item a month; early Season access'},
- {n:'Furnace',c:'#5A4E72',bg:'#ECE8F3',ch:'A week of plates in Thali Lab, Master Boss',rw:'Master Boss: 6 coins and a Master badge frame; 80 XP weekly goal',pk:'Maratha Steel armour skin; a slot to create your own quest'},
- {n:'Vajra',c:'#1F8F85',bg:'#D9F2EE',ch:'Vajra Mastery Quiz; every habit kept for four weeks',rw:'300 XP for the Mastery Quiz; Vajra badge',pk:'Vajra Hall of Fame (opt-in); Health Champion certificate'}];
+ {n:'Blaze',c:'#D93A45',bg:'#FBE3E4',ch:'Five Daily Forges in a week, three Tea Timers in a day',rw:'Campaign chest of 20 to 60 coins',pk:'Store tier 3 opens; 10% off one store item a month; early Season access'},
+ {n:'Furnace',c:'#5A4E72',bg:'#ECE8F3',ch:'A week of plates in Plate Lab, Master Boss',rw:'Master Boss: 6 coins and a Master badge frame; 80 XP weekly goal',pk:'Tempered Steel armour skin; a slot to create your own quest'},
+ {n:'Thunderbolt',c:'#1F8F85',bg:'#D9F2EE',ch:'Thunderbolt Mastery Quiz; every habit kept for four weeks',rw:'300 XP for the Mastery Quiz; Thunderbolt badge',pk:'Hall of Fame (opt-in); Health Champion certificate'}];
 const PIECES=[['helmet','Helmet','Spot It'],['chest','Chestplate','Treat It'],['gaunt','Gauntlets','Fuel It'],['shield','Shield','Beat It']];
 const ACTS=[[1,5],[6,10],[11,16],[17,20]];
 const BADGES=[
- ['iron101','Iron 101','Pass the first quiz'],['spotit','Spot It','Get tested and record the advice'],['slayer','Rakshas Slayer','Beat the Boss with no wrong answer'],
- ['chai','Chai Champion','21 Chai Countdowns','chai',21],['nimbu','Nimbu Ninja','30 Nimbu Hits','nimbu',30],['nashta','Nashta Nawab','21 breakfasts','nashta',21],
- ['triple','Triple Threat','5 Triple Strikes','triple',5],['thali','Thali Artist','3 Thali Remixes','thali',3],['myth','Myth Buster','Finish Myth Busters'],
+ ['iron101','Iron 101','Pass the first quiz'],['spotit','Spot It','Get tested and record the advice'],['slayer','Fog Slayer','Beat the Boss with no wrong answer'],
+ ['chai','Tea Champion','21 Tea Timers','chai',21],['nimbu','Vitamin C Ninja','30 Vitamin C Hits','nimbu',30],['nashta','Breakfast Boss','21 breakfasts','nashta',21],
+ ['triple','Triple Threat','5 Triple Strikes','triple',5],['thali','Plate Artist','3 Plate Remixes','thali',3],['myth','Myth Buster','Finish Myth Busters'],
  ['steady','Steady Hand','28 Plan Checks answered','plan',28],['rule','Rule Breaker','Have a quest idea adopted'],['comeback','Comeback Kid','Return after 7 quiet days'],
  ['family','Family Chef','Cook a Family Plate (Junior)'],['friend','Friend Link','Share the invite link'],['armour','Armour Complete','Finish all 20 tasks'],
  ['h1','Early Bird','Hidden until earned',1],['h2','Fog Buster','Hidden until earned',1]];
 /* approximate per-serving values for the prototype; verify against IFCT 2017 before launch. tags: v veg, vg vegan, e egg, n non-veg, gf gluten-free, j Jain-friendly */
 const FOOD=[
- ['Rajma',  '1 katori (150 g cooked)',13,34,4.4,'v vg gf'],['Chole','1 katori (150 g cooked)',13,41,4.3,'v vg gf'],['Dal (masoor/moong)','1 katori (150 g cooked)',13,30,4.9,'v vg gf j'],
- ['Palak (cooked)','1 katori (100 g)',3,4,3.6,'v vg gf j'],['Methi leaves','1 katori (100 g)',4,6,1.9,'v vg gf j'],['Sprouts','1 katori (100 g)',9,15,2.5,'v vg gf'],
- ['Ragi roti','1 roti (40 g flour)',3,29,1.6,'v vg gf j'],['Bajra roti','1 roti (40 g flour)',4,25,2.6,'v vg gf j'],['Wheat roti','1 roti (40 g flour)',5,29,1.6,'v vg j'],
- ['Rajgira (amaranth)','1 katori (40 g dry)',5,26,3.0,'v vg gf j'],['Tofu','100 g',17,3,5.4,'v vg gf'],['Paneer','100 g',18,3,0.2,'v gf j'],
- ['Peanuts','1 handful (30 g)',8,5,1.4,'v vg gf j'],['Til chikki','1 piece (30 g)',4,15,1.7,'v vg gf j'],['Rice','1 katori (150 g cooked)',4,42,0.3,'v vg gf j'],
+ ['Kidney beans',  '1 bowl (150 g cooked)',13,34,4.4,'v vg gf'],['Chickpeas','1 bowl (150 g cooked)',13,41,4.3,'v vg gf'],['Lentils (red or green)','1 bowl (150 g cooked)',13,30,4.9,'v vg gf j'],
+ ['Spinach (cooked)','1 bowl (100 g)',3,4,3.6,'v vg gf j'],['Fenugreek leaves','1 bowl (100 g)',4,6,1.9,'v vg gf j'],['Sprouts','1 bowl (100 g)',9,15,2.5,'v vg gf'],
+ ['Finger millet flatbread','1 flatbread (40 g flour)',3,29,1.6,'v vg gf j'],['Pearl millet flatbread','1 flatbread (40 g flour)',4,25,2.6,'v vg gf j'],['Wheat flatbread','1 flatbread (40 g flour)',5,29,1.6,'v vg j'],
+ ['Amaranth','1 bowl (40 g dry)',5,26,3.0,'v vg gf j'],['Tofu','100 g',17,3,5.4,'v vg gf'],['Cottage cheese','100 g',18,3,0.2,'v gf j'],
+ ['Peanuts','1 handful (30 g)',8,5,1.4,'v vg gf j'],['Sesame brittle','1 piece (30 g)',4,15,1.7,'v vg gf j'],['Rice','1 bowl (150 g cooked)',4,42,0.3,'v vg gf j'],
  ['Eggs','2 eggs (100 g)',13,1,1.8,'e gf'],['Chicken','100 g cooked',27,0,1.0,'n gf'],['Chicken liver','75 g cooked',19,1,8.7,'n gf'],['Fish','100 g cooked',20,0,1.0,'n gf'],['Mutton','100 g cooked',25,0,2.7,'n gf']];
 const FOODS=FOOD.map(f=>f[0]);
 const DIETS=[['v','Vegetarian'],['n','Non-vegetarian'],['e','Eggetarian'],['vg','Vegan'],['j','Jain'],['gf','Gluten-free']];
 const RECIPES=[
- ['Rajma chawal with lemon',['Rajma','Rice'],'Squeeze lemon on top; keep chai for an hour later.','v vg gf',35],
- ['Palak dal with bajra roti',['Dal (masoor/moong)','Palak (cooked)','Bajra roti'],'Add tomato to the tadka for vitamin C.','v vg gf',30],
- ['Ragi dosa with tomato chutney',['Ragi roti'],'Tomato chutney adds vitamin C.','v vg gf j',25],
- ['Chole with amla chutney',['Chole','Wheat roti'],'Amla is one of the richest vitamin C foods.','v vg',40],
- ['Sprouts chaat',['Sprouts','Peanuts'],'Lemon, onion and tomato make it iron-smart.','v vg gf',10],
- ['Tofu palak',['Tofu','Palak (cooked)'],'Serve with lemon wedges.','v vg gf',25],
- ['Rajgira porridge with orange',['Rajgira (amaranth)'],'Have the orange alongside.','v vg gf j',15],
- ['Egg bhurji with methi',['Eggs','Methi leaves','Wheat roti'],'Add tomatoes while cooking.','e',15],
- ['Chicken liver masala',['Chicken liver','Rice'],'Add kachumber with lemon.','n gf',30],
- ['Fish curry with rice',['Fish','Rice'],'A side of kachumber with lemon helps.','n gf',35]];
+ ['Kidney beans and rice with lemon',['Kidney beans','Rice'],'Squeeze lemon on top; keep tea for an hour later.','v vg gf',35],
+ ['Spinach lentils with millet flatbread',['Lentils (red or green)','Spinach (cooked)','Pearl millet flatbread'],'Add tomato while cooking for vitamin C.','v vg gf',30],
+ ['Finger millet pancake with tomato relish',['Finger millet flatbread'],'Tomato relish adds vitamin C.','v vg gf j',25],
+ ['Chickpeas with gooseberry relish',['Chickpeas','Wheat flatbread'],'Indian gooseberry is one of the richest vitamin C foods.','v vg',40],
+ ['Sprout salad',['Sprouts','Peanuts'],'Lemon, onion and tomato make it iron-smart.','v vg gf',10],
+ ['Tofu with spinach',['Tofu','Spinach (cooked)'],'Serve with lemon wedges.','v vg gf',25],
+ ['Amaranth porridge with orange',['Amaranth'],'Have the orange alongside.','v vg gf j',15],
+ ['Scrambled eggs with fenugreek',['Eggs','Fenugreek leaves','Wheat flatbread'],'Add tomatoes while cooking.','e',15],
+ ['Spiced chicken liver',['Chicken liver','Rice'],'Add a fresh salad with lemon.','n gf',30],
+ ['Fish curry with rice',['Fish','Rice'],'A side salad with lemon helps.','n gf',35]];
 const SYMPTOMS=['Tired most days','Breathless on stairs or walking','Dizzy or light-headed','Pale skin, lips or inner eyelids','Fast or pounding heartbeat','Headaches','Cold hands and feet','Brittle or spoon-shaped nails','More hair fall than usual','Cracks at the corners of the mouth','Sore or smooth tongue','Craving ice, clay or chalk','Restless legs at night','Hard to concentrate','Dry or rough skin','Dry eyes','Getting sick often','Heavy periods'];
 const dietOk=(f,diet)=>{const t=f[5].split(' ');if(!diet.length)return true;if(diet.includes('gf')&&!t.includes('gf'))return false;if(diet.includes('j')&&!t.includes('j'))return false;
  const base=diet.filter(d=>d!=='gf'&&d!=='j');if(!base.length)return true;if(base.includes('n'))return true;if(base.includes('vg'))return t.includes('vg');if(base.includes('e'))return t.includes('v')||t.includes('e');if(base.includes('v'))return t.includes('v');return true};
-const VITC=['Lemon','Amla','Guava','Orange','Tomato'];
+const VITC=['Lemon','Gooseberry','Guava','Orange','Tomato'];
 const SLOTS=[['Breakfast','8:30 am','morning'],['Lunch','1:15 pm','lunch'],['Dinner','8:00 pm','dinner'],['Night','9:00 pm','night']];
 const DAYS=['Mon','Tue','Wed','Thu','Fri','Sat','Sun'];
 const MONTHS=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
-const CAMPAIGNS={0:'Til-Gud and Greens',1:'Period Power',2:'Spring Plates',3:'Know Your Number',4:'Summer Smart',5:'Monsoon Plates',6:'Nashta Nation',7:'Myth Busters',8:'Poshan Power',9:'Festive Fuel',10:'Exam and Deadline Shield',11:'Ghar Ka Khana'};
+const CAMPAIGNS={0:'Sesame and Greens',1:'Period Power',2:'Spring Plates',3:'Know Your Number',4:'Summer Smart',5:'Monsoon Plates',6:'Breakfast Nation',7:'Myth Busters',8:'Nutrition Power',9:'Festive Fuel',10:'Exam and Deadline Shield',11:'Home Cooking'};
 const CAMP_TASKS=['Read the campaign card','Cook or pick one iron-smart dish','Share the tip with someone at home','Log three plates with the campaign food'];
-const SEASON=[[5,'50 Iron Coins','coins50'],[10,'Chola Bronze armour skin','bronze'],[15,'Fruit and Pulse Basket coupon','basket'],[20,'100 Iron Coins','coins100'],[25,'Animated forge flame','flame'],[30,'Season armour skin','seasonskin']];
+const SEASON=[[5,'50 Iron Coins','coins50'],[10,'Antique Bronze armour skin','bronze'],[15,'Fruit and Pulse Basket coupon','basket'],[20,'100 Iron Coins','coins100'],[25,'Animated forge flame','flame'],[30,'Season armour skin','seasonskin']];
 const STORE=[
  {id:'neon',n:'Mumbai Neon skin',d:'Armour design',p:150,r:0,real:0,ic:'MN',bg:'#FFE6D5',c:'#E0570B'},
- {id:'kurta',n:'Lohar kurta',d:'Avatar outfit',p:80,r:0,real:0,ic:'LK',bg:'#ECE8F3',c:'#5A4E72'},
- {id:'thali',n:'Loha Thali',d:'One free iron-rich thali at a partner canteen',p:200,r:1,real:1,ic:'LT',bg:'#D9F2EE',c:'#1F8F85'},
+ {id:'apron',n:'Ironsmith apron',d:'Avatar outfit',p:80,r:0,real:0,ic:'LK',bg:'#ECE8F3',c:'#5A4E72'},
+ {id:'thali',n:'Iron-Rich Meal',d:'One free iron-rich plate at a partner canteen',p:200,r:1,real:1,ic:'LT',bg:'#D9F2EE',c:'#1F8F85'},
  {id:'basket',n:'Fruit and Pulse Basket',d:'Rs 50 coupon for fruit, vegetables, pulses and eggs',p:250,r:1,real:1,ic:'FP',bg:'#FFF2CC',c:'#8A5F00'},
  {id:'data',n:'Data Booster',d:'1.5 GB mobile data top-up',p:300,r:1,real:1,ic:'DB',bg:'#FBE3E4',c:'#D93A45',nojr:1},
  {id:'book',n:'Book and Stationery',d:'Rs 150 voucher',p:400,r:1,real:1,ic:'BS',bg:'#FFF2CC',c:'#8A5F00'},
@@ -71,59 +71,59 @@ const Q={
  iron101:{t:'Iron 101',pass:6,qs:[
   ['Which of these is NOT a common sign of low iron?',['Craving ice or chalk','Spoon-shaped nails','Itchy, watery eyes','Breathless on stairs'],2],
   ['Who in India is at risk of anaemia?',['Only pregnant women','Only girls after their periods start','Anyone: men, women, teens and children','Only people who look pale'],2],
-  ['Asha eats rajma for lunch. What helps her body take in the most iron from it?',['A glass of milk with it','Chai straight after','Lemon or tomato with it','A biscuit for dessert'],2],
-  ['Iron from which food is taken in most easily by the body?',['Palak','Chicken liver','Rice','Wheat roti'],1],
-  ['Why should chai or coffee wait about an hour after an iron-rich meal?',['They add sugar','They block some iron from being taken in','They make food spicy','They have no effect'],1],
-  ['Sprouting or fermenting dal and grains...',['Removes all their iron','Helps the body take in more iron','Only changes the taste','Adds calories only'],1],
+  ['Asha eats kidney beans for lunch. What helps her body take in the most iron from it?',['A glass of milk with it','Tea straight after','Lemon or tomato with it','A biscuit for dessert'],2],
+  ['Iron from which food is taken in most easily by the body?',['Spinach','Chicken liver','Rice','Wheat flatbread'],1],
+  ['Why should tea or coffee wait about an hour after an iron-rich meal?',['They add sugar','They block some iron from being taken in','They make food spicy','They have no effect'],1],
+  ['Sprouting or fermenting lentils and grains...',['Removes all their iron','Helps the body take in more iron','Only changes the taste','Adds calories only'],1],
   ['You feel tired every day. What is the only way to know if it is anaemia?',['Count your symptoms','Check the colour of your nails','A blood test read by a doctor','Ask the game'],2],
-  ['Which cooking habit can add a little iron to food?',['Cooking in an iron kadhai','Cooking in a non-stick pan','Boiling food twice','Adding extra salt'],0]]},
+  ['Which cooking habit can add a little iron to food?',['Cooking in a cast-iron pan','Cooking in a non-stick pan','Boiling food twice','Adding extra salt'],0]]},
  helpnow:{t:'Help Now quiz',pass:5,qs:[
   ['Which of these needs a doctor NOW (call 108)?',['Tired after a long day','Chest pain while resting','A mild headache after exams','Sleepy after lunch'],1],
-  ['Your friend nearly faints while standing in class. Best first step?',['Give them chai and carry on','Help them lie down and get urgent medical help','Tell them to skip dinner','Wait until next week'],1],
+  ['Your friend nearly faints while standing in class. Best first step?',['Give them tea and carry on','Help them lie down and get urgent medical help','Tell them to skip dinner','Wait until next week'],1],
   ['Which kind of breathlessness is a danger sign?',['After running up four floors','After a game of cricket','Breathless even when sitting still','After climbing a hill'],2],
-  ['Bleeding during a period soaks a pad every hour for several hours. This means...',['It is normal, wait it out','See a doctor now','Eat more rajma tonight','Take a double dose of anything at home'],1],
+  ['Bleeding during a period soaks a pad every hour for several hours. This means...',['It is normal, wait it out','See a doctor now','Eat more kidney beans tonight','Take a double dose of anything at home'],1],
   ['When you answer yes to a danger sign in LOHA, what happens?',['You lose XP','The game pauses and shows how to get urgent care','Nothing changes','Your streak resets'],1],
   ['India\'s free emergency ambulance number is...',['100','101','108','112 only for fire'],2]]},
  myth:{t:'Myth Busters',pass:5,qs:[
   ['"Men and boys do not get anaemia."',['True','Myth: anyone can get it'],1],
-  ['"Eating lots of gud (jaggery) alone will fix anaemia."',['True','Myth: get tested and follow your doctor'],1],
-  ['"Palak is so iron-rich that nothing else is needed."',['True','Myth: palak iron is not taken in easily; mix foods and add vitamin C'],1],
+  ['"Eating lots of jaggery alone will fix anaemia."',['True','Myth: get tested and follow your doctor'],1],
+  ['"Spinach is so iron-rich that nothing else is needed."',['True','Myth: spinach iron is not taken in easily; mix foods and add vitamin C'],1],
   ['"If you feel better, you can stop your doctor\'s plan early."',['True','Myth: follow the doctor\'s plan and retest date'],1],
-  ['"Amla, guava and lemon help your body use iron from plant foods."',['True','Myth'],0],
+  ['"Gooseberry, guava and lemon help your body use iron from plant foods."',['True','Myth'],0],
   ['"Tiredness is always just stress."',['True','Myth: it can be anaemia; a test tells'],1]]},
- mastery:{t:'Vajra Mastery Quiz',pass:7,qs:[
-  ['Which plate is the most iron-smart?',['Poha with chai','Rajma, bajra roti and kachumber with lemon','Plain rice and papad','Bread with jam'],1],
+ mastery:{t:'Thunderbolt Mastery Quiz',pass:7,qs:[
+  ['Which plate is the most iron-smart?',['Flattened rice with tea','Kidney beans, pearl millet flatbread and salad with lemon','Plain rice and papad','Bread with jam'],1],
   ['Milk with an iron-rich meal...',['Helps iron a lot','Can reduce how much iron you take in','Has no effect at all','Replaces vitamin C'],1],
-  ['Which of these is a vitamin C food?',['Paneer','Guava','Rice','Peanuts'],1],
+  ['Which of these is a vitamin C food?',['Cottage cheese','Guava','Rice','Peanuts'],1],
   ['Besides low iron, which can also cause anaemia?',['Too much water','Low folate or vitamin B12','Eating fruit','Sleeping early'],1],
   ['Worm infections can cause anaemia because they...',['Add iron','Make you lose blood and iron','Improve appetite','Have no link'],1],
   ['You forgot your plan yesterday. What do you do?',['Take double today','Stop the plan','Carry on as advised and ask your doctor or pharmacist if unsure','Wait for symptoms'],2],
   ['Who decides when you retest?',['Your doctor','A friend','The game','No one'],0],
-  ['Which of these is a garden-cress seed rich in iron, used in laddoos?',['Halim (aliv)','Sabudana','Saunf','Ajwain'],0]]}};
-/* Gyaan Cards: a fact, then a question that applies it (the answer is not in the fact word for word). */
-const GYAAN=[
- ['Men and teenagers get anaemia too, not only women.','Ravi, 17, is tired and breathless on stairs. What should he do?',['Ignore it: boys do not get anaemia','Get a blood test','Drink more chai'],1],
- ['Vitamin C from lemon, amla, guava or tomato helps your body take in iron from plant foods.','Which dinner is most iron-smart?',['Dal and rice with chai','Dal, rice and tomato kachumber','Rice and papad'],1],
- ['Tea and coffee with meals reduce how much iron you take in.','You love chai. When is the best time for it after lunch at 1 pm?',['1:05 pm','1:30 pm','2:15 pm'],2],
- ['Ragi, bajra, rajma, chole and sprouts are iron-rich everyday foods.','Which swap adds the most iron?',['White bread to ragi roti','Rice to more rice','Chai to coffee'],0],
+  ['Which of these seeds is especially rich in iron?',['Garden cress seeds','Tapioca pearls','Fennel seeds','Carom seeds'],0]]}};
+/* Fact Cards: a fact, then a question that applies it (the answer is not in the fact word for word). */
+const FACT=[
+ ['Men and teenagers get anaemia too, not only women.','Ravi, 17, is tired and breathless on stairs. What should he do?',['Ignore it: boys do not get anaemia','Get a blood test','Drink more tea'],1],
+ ['Vitamin C from lemon, gooseberry, guava or tomato helps your body take in iron from plant foods.','Which dinner is most iron-smart?',['Lentils and rice with tea','Lentils, rice and tomato salad','Rice and papad'],1],
+ ['Tea and coffee with meals reduce how much iron you take in.','You love tea. When is the best time for it after lunch at 1 pm?',['1:05 pm','1:30 pm','2:15 pm'],2],
+ ['Finger millet, pearl millet, kidney beans, chickpeas and sprouts are iron-rich everyday foods.','Which swap adds the most iron?',['White bread to finger millet flatbread','Rice to more rice','Tea to coffee'],0],
  ['Only a doctor can say what a blood test result means.','A friend says your report looks "fine". You...',['Skip the doctor','Show it to your doctor','Post it online'],1],
- ['Skipping breakfast makes it harder to eat enough iron in a day.','Which nashta is most iron-smart?',['Just chai','Ragi dosa with tomato chutney','Biscuits'],1],
+ ['Skipping breakfast makes it harder to eat enough iron in a day.','Which breakfast is most iron-smart?',['Just tea','Finger millet pancake with tomato relish','Biscuits'],1],
  ['Iron from meat, fish and eggs is taken in more easily than iron from plants.','For a vegetarian, what makes plant iron work harder?',['Vitamin C foods at the same meal','Tea with the meal','Skipping meals'],0]];
 /* Boss and Flash Raid pool: twelve harder questions, four options each. */
 const BOSSQ=[
- ['Which drink is best WITH an iron-rich meal?',['Chai','Coffee','Nimbu pani','Milk'],2],
- ['Which plate packs the most iron?',['Plain rice and curd','Rajma with palak and lemon','Biscuits and tea','Bread and butter'],1],
+ ['Which drink is best WITH an iron-rich meal?',['Tea','Coffee','Vitamin C pani','Milk'],2],
+ ['Which plate packs the most iron?',['Plain rice and curd','Kidney beans with spinach and lemon','Biscuits and tea','Bread and butter'],1],
  ['Which of these means: see a doctor now?',['Sleepy after lunch','A yawn in class','Fainting','Mild hunger'],2],
- ['Chai is best...',['With the meal','Right before the meal','About an hour after the meal','Instead of the meal'],2],
- ['Which food has the most vitamin C?',['Paneer','Amla','Rice','Peanuts'],1],
- ['Which helps your body take in more iron from dal?',['Soaking or sprouting','Adding tea','Overcooking it twice','Adding sugar'],0],
- ['Which breakfast is iron-smart?',['Just tea','Bread and jam','Ragi dosa with tomato chutney','Nothing'],2],
+ ['Tea is best...',['With the meal','Right before the meal','About an hour after the meal','Instead of the meal'],2],
+ ['Which food has the most vitamin C?',['Cottage cheese','Gooseberry','Rice','Peanuts'],1],
+ ['Which helps your body take in more iron from lentils?',['Soaking or sprouting','Adding tea','Overcooking it twice','Adding sugar'],0],
+ ['Which breakfast is iron-smart?',['Just tea','Bread and jam','Finger millet pancake with tomato relish','Nothing'],2],
  ['Your doctor says retest in 8 weeks. You...',['Retest tomorrow','Skip it if you feel fine','Book it for that date','Wait a year'],2],
  ['Craving ice, clay or chalk can be a sign of...',['Low iron','Too much iron','A cold','Nothing'],0],
  ['Heavy periods can lead to anaemia because...',['They add iron','Blood and iron are lost each month','They cause sleep','They have no link'],1],
- ['Which pair works best together for iron?',['Chole and amla chutney','Dal and coffee','Palak and chai','Rajma and milk tea'],0],
+ ['Which pair works best together for iron?',['Chickpeas and gooseberry relish','Lentils and coffee','Spinach and tea','Kidney beans and milk tea'],0],
  ['Which can cause anaemia besides low iron in food?',['Worm infections','Drinking water','Eating fruit','Exercise'],0]];
-const SAFE=['10-minute walk after lunch','Add a green to dinner','Water before chai','Swap biscuits for til chikki','Try a new dal this week'];
+const SAFE=['10-minute walk after lunch','Add a green to dinner','Water before tea','Swap biscuits for sesame brittle','Try a new lentils this week'];
 const ADVICE=[['none','No follow-up needed'],['visit','Come back for a visit'],['tests','More tests needed'],['plan','A prescribed plan']];
 const todayUTC=()=>{const n=new Date();return Date.UTC(n.getFullYear(),n.getMonth(),n.getDate())};
 const KEY='loha-play-v2';

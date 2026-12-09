@@ -46,7 +46,7 @@ LOHA: Forge Your Iron is a playable prototype of a self-paced 90-day health game
 
 ## Testing a change by hand
 
-Open the app, then: complete onboarding as a 16-year-old (consent step must appear), book a test, skip a day, upload a report (offline mode marks it saved), log a plate, fast-forward two weeks, jump to Friday and win the boss, open Bazaar and Me. Check the browser console for errors.
+Open the app, then: complete onboarding as a 16-year-old (consent step must appear), book a test, skip a day, upload a report (offline mode marks it saved), log a plate, fast-forward two weeks, jump to Friday and win the boss, open Shop and Me. Check the browser console for errors.
 
 ## Production roadmap
 

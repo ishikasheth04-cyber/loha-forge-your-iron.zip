@@ -7,10 +7,10 @@
 const WHY={
  codeDone:()=>[{4:'Blood test (Test Code)',5:'Doctor\'s advice recorded',7:'Clinic follow-up visit',18:'Retest done',19:'Retest reviewed with your doctor'}[+S.codeFor]||'Care step','care'],
  planCheck:['Plan Check (honest answer)','care'],bTaken:['Plan Check (honest answer)','care'],energy:['Energy check-in','care'],symSave:['Symptom check-in','care'],
- plate:['Iron Plate','habit'],nimbu:['Nimbu Hit','habit'],chaiFF:['Chai Countdown','habit'],nashta:['Nashta Check','habit'],thServe:['Thali Lab plate','habit'],family:['Family Plate','habit'],camp:['Monthly campaign','habit'],
- gyaan:['Gyaan Card','learn'],rulePick:['Rule Breaker challenge','learn'],bossAns:['Friday Boss win','learn'],flashAns:['Flash Raid','learn'],quizEnd:['Vajra Mastery Quiz','learn'],
+ plate:['Iron Plate','habit'],nimbu:['Vitamin C Hit','habit'],chaiFF:['Tea Timer','habit'],nashta:['Breakfast Check','habit'],thServe:['Plate Lab plate','habit'],family:['Family Plate','habit'],camp:['Monthly campaign','habit'],
+ gyaan:['Fact Card','learn'],rulePick:['Rule Breaker challenge','learn'],bossAns:['Friday Boss win','learn'],flashAns:['Flash Raid','learn'],quizEnd:['Thunderbolt Mastery Quiz','learn'],
  pWeek:['A week of play','habit'],pAdv:['Habits','habit'],pDay:['Habits','habit'],jumpFri:['Habits','habit'],nextStep:['Habits','habit']};
-const KIND={care:['Care steps','var(--red)','var(--redt)','Verified by your lab, doctor or clinic'],habit:['Habits','var(--emb)','var(--embt)','Plates, nimbu, chai, nashta, streaks'],learn:['Learning','var(--fogk)','var(--fogt)','Quizzes, Gyaan Cards, Boss, Flash Raids']};
+const KIND={care:['Care steps','var(--red)','var(--redt)','Verified by your lab, doctor or clinic'],habit:['Habits','var(--emb)','var(--embt)','Plates, vitamin C, tea, breakfast, streaks'],learn:['Learning','var(--fogk)','var(--fogt)','Quizzes, Fact Cards, Boss, Flash Raids']};
 function logReward(xp,c,o){
  if(!xp&&!c)return;
  const w=o.why||(typeof WHY[curAct]==='function'?WHY[curAct]():WHY[curAct])||['Reward','habit'];
@@ -41,8 +41,8 @@ sc.rewards=()=>{const r=rankI(),nx=nextRankXP(),lo=RANKS[r][2];const pct=nx?Math
  const np=[0,1,2,3].find(a=>!actDone(a));
  const rows=[
   ['care','Blood test (Test Code or verified report)','300 XP','30'],['care','Doctor\'s advice (Doctor Code)','100 XP','10'],['care','Clinic follow-up (Clinic Code)','300 XP','30'],['care','Retest, then review with your doctor','300 + 100 XP','40'],['care','Plan Check: any honest answer','5 XP','0'],
-  ['habit','Iron Plate (first of the day)','10 XP','0'],['habit','Nimbu Hit','5 XP','1'],['habit','Chai Countdown (60 minutes)','5 XP','1'],['habit','Daily Forge complete (+1 streak day)','5 XP','2'],['habit','Triple Strike (from Glow)','10 XP','2'],['habit','Thali Lab plate','40 XP','4'],['habit','Weekly Forge Goal','40 to 80 XP','5'],['habit','Monthly campaign','150 XP','50'],
-  ['learn','Gyaan Card','5 XP','0'],['learn','Friday Boss win','30 XP','3 to 6'],['learn','Flash Raid (right answer)','5 XP','5 to 20']];
+  ['habit','Iron Plate (first of the day)','10 XP','0'],['habit','Vitamin C Hit','5 XP','1'],['habit','Tea Timer (60 minutes)','5 XP','1'],['habit','Daily Forge complete (+1 streak day)','5 XP','2'],['habit','Triple Strike (from Glow)','10 XP','2'],['habit','Plate Lab plate','40 XP','4'],['habit','Weekly Forge Goal','40 to 80 XP','5'],['habit','Monthly campaign','150 XP','50'],
+  ['learn','Fact Card','5 XP','0'],['learn','Friday Boss win','30 XP','3 to 6'],['learn','Flash Raid (right answer)','5 XP','5 to 20']];
  return `<button class="back" ${A('tab','forge')}>‹ Forge</button>
  <div class="card" style="background:var(--ink);color:#fff;border:none;display:grid;gap:10px">
   <div class="row"><span class="lv big"><small>LEVEL</small>${r+1}</span><div class="sp"><span class="tag" style="color:var(--gold)">YOUR REWARDS</span><div style="font-size:30px;font-weight:800;line-height:1.05">${S.xp.toLocaleString('en-IN')} XP</div><div style="font-size:13px;color:#D8D0E2">${RANKS[r][0]} (${RANKS[r][1]}) · ${TIERS[r].n} tier</div></div></div>
@@ -54,12 +54,12 @@ sc.rewards=()=>{const r=rankI(),nx=nextRankXP(),lo=RANKS[r][2];const pct=nx?Math
 
  <h2 class="s">The bridge: real steps become rewards</h2>
  <div class="bridge">
-  <div class="bstep" style="--c:var(--red);--t:var(--redt)"><span class="bn">1</span><div class="sp"><b>You take a real step</b><div class="mut">Get tested, see your doctor, eat an iron plate, keep chai an hour away.</div></div></div>
+  <div class="bstep" style="--c:var(--red);--t:var(--redt)"><span class="bn">1</span><div class="sp"><b>You take a real step</b><div class="mut">Get tested, see your doctor, eat an iron plate, keep tea an hour away.</div></div></div>
   <div class="bstep" style="--c:var(--goldk);--t:var(--goldt)"><span class="bn">2</span><div class="sp"><b>It turns into XP and Iron Coins</b><div class="mut">Care steps are confirmed by your care team with one-time codes. Self-logged habits earn at most 20 coins a week.</div>
    <div class="split" aria-label="Where your XP came from">${['care','habit','learn'].map(k=>`<i style="width:${E[k][0]/tot*100}%;background:${KIND[k][1]}"></i>`).join('')}</div>
    <div class="g3" style="margin-top:6px">${['care','habit','learn'].map(k=>`<div style="font-size:11.5px"><b style="color:${KIND[k][1]}">${E[k][0].toLocaleString('en-IN')} XP</b><br><span class="mut" style="font-size:11px">${KIND[k][0]}</span></div>`).join('')}</div></div></div>
   <div class="bstep" style="--c:var(--emb);--t:var(--embt)"><span class="bn">3</span><div class="sp"><b>XP forges armour, rank and Season tiers</b><div class="row" style="margin-top:6px;gap:4px">${PIECES.map((p,i)=>`<span style="opacity:${actDone(i)?1:.45}">${piece(p[0],actDone(i),34)}</span>`).join('')}<span class="mut" style="font-size:11.5px">${tasksDone()}/20 tasks · Lv ${r+1} · tier ${st}</span></div></div></div>
-  <div class="bstep" style="--c:var(--teal);--t:var(--tealt)"><span class="bn">4</span><div class="sp"><b>Coins buy real-world rewards</b><div class="mut">${realOpen()?'Open now in the Loot Bazaar.':'These open after your first verified test.'} ${nextReal?`Next: <b style="color:var(--ink)">${nextReal.n}</b> for ${nextReal.p} coins${S.coins>=nextReal.p?' (you can afford it)':' ('+(nextReal.p-S.coins)+' more)'}.`:''}</div>
+  <div class="bstep" style="--c:var(--teal);--t:var(--tealt)"><span class="bn">4</span><div class="sp"><b>Coins buy real-world rewards</b><div class="mut">${realOpen()?'Open now in the Loot Shop.':'These open after your first verified test.'} ${nextReal?`Next: <b style="color:var(--ink)">${nextReal.n}</b> for ${nextReal.p} coins${S.coins>=nextReal.p?' (you can afford it)':' ('+(nextReal.p-S.coins)+' more)'}.`:''}</div>
    <div class="bar" style="margin-top:6px"><i style="width:${nextReal?Math.min(100,S.coins/nextReal.p*100):100}%;background:var(--teal)"></i></div></div></div>
  </div>
  <p class="mut" style="margin:0">No reward ever depends on a blood value, and spending coins never lowers your rank.</p>
@@ -84,7 +84,7 @@ function autoStep(){
   if(!S.name)S.name='Asha';const P=S.P;if(!P.gender)P.gender='female';if(ageNow()===null)P.age='19';if(!P.diet.length)P.diet=['v'];
   if(junior()&&!P.approved)Object.assign(P,{pName:'Meena',pRel:'Mother',pPhone:'9876543210',sent:true,approved:true,consent:true});
   if(!S.sym.length)S.sym.push({day:S.day,list:['Tired most days','Hard to concentrate'],other:''});
-  task(1);S.pledge=true;iggyLine('Welcome, '+S.name+'. Your forge is lit.');return 'Lohar created: profile, food, symptoms and pledge (T1)'}
+  task(1);S.pledge=true;iggyLine('Welcome, '+S.name+'. Your forge is lit.');return 'Ironsmith created: profile, food, symptoms and pledge (T1)'}
  const nc=nextCare();
  if(!nc){if(!done(20)){go('armour');return 'Armour Day is ready'}return ''}
  const t=nc.t,P=S.path==='prev';
@@ -100,7 +100,7 @@ function autoStep(){
  if(t===0)return simWeek();
  if(t===17){if(P)return simWeek();S.bookedRe=S.day+2;task(17);return 'Retest booked on the doctor\'s date (T17)'}
  if(t===18){if(P)return simWeek();if(nc.wait){skipTo(S.bookedRe);return 'Moved to the retest day'}S.codeFor=18;curAct='codeDone';applyCode(18);return 'Retest done (T18)'}
- if(t===19){if(P){if(rankI()>=4&&!S.mastery){S.mastery=true;curAct='quizEnd';gain(300,0);checkAll();return 'Vajra Mastery Quiz passed (T19)'}return simWeek()}S.codeFor=19;curAct='codeDone';applyCode(19);return 'Retest reviewed with the doctor (T19)'}
+ if(t===19){if(P){if(rankI()>=4&&!S.mastery){S.mastery=true;curAct='quizEnd';gain(300,0);checkAll();return 'Thunderbolt Mastery Quiz passed (T19)'}return simWeek()}S.codeFor=19;curAct='codeDone';applyCode(19);return 'Retest reviewed with the doctor (T19)'}
  if(t===20){go('armour');return 'Armour Day is ready (T20)'}
  return simWeek();
 }
@@ -114,8 +114,8 @@ function loadDemo(){
   plan:{on:true,time:'9 pm',supply:18},
   cnt:{chai:16,nimbu:22,plate:30,nashta:25,gyaan:24,forge:26,triple:3,thali:2,plan:20,goals:3,energy:4,boss:4,forgeSinceT5:18,early:6},
   w:{target:5,set:true,forges:3,boss:null,energy:false,family:false,selfCoins:8,fog:55,rule:false,idea:'',ideaWeek:0,thali:0},
-  owned:{kurta:1,bronze:1},equip:'kurta',claims:{coins50:1,bronze:1},chestIn:2,
-  iggy:'Twelve days of Hot Streak, Asha! Nine more Chai Countdowns to Chai Champion.',
+  owned:{apron:1,bronze:1},equip:'apron',claims:{coins50:1,bronze:1},chestIn:2,
+  iggy:'Twelve days of Hot Streak, Asha! Nine more Tea Timers to Tea Champion.',
   earn:{care:[800,70],habit:[1300,110],learn:[450,40]}});
  Object.assign(s.P,{gender:'female',age:'19',height:'158',weight:'49',diet:['v']});
  for(let t=1;t<=11;t++)s.T[t]=true;
@@ -123,12 +123,12 @@ function loadDemo(){
  for(let d=1;d<day;d++)s.hist[d]=d>=26?2:(d>=8&&d<=22)?2:d===23?0:[1,2,2,1,0,2,2][d%7];
  s.sym=[{day:1,list:['Tired most days','Breathless on stairs or walking','Hard to concentrate'],other:''},{day:29,list:['Tired most days'],other:''}];
  s.records=[{id:'r1',kind:'report',name:'CBC report.jpg',up:Date.now()-34*864e5,mod:Date.now()-34*864e5,thumb:'',status:'verified',why:['Name matches your profile','Dated within 30 days'],ai:{document_type:'lab report',patient_name:'Asha',collection_date:'',report_date:'',lab_name:'City Diagnostics'}}];
- s.mealLog=[{day:37,slot:1,items:['Rajma','Rice'],fe:4.7,pr:17,cb:76,photo:false},{day:37,slot:2,items:['Dal (masoor/moong)','Palak (cooked)','Bajra roti'],fe:11.1,pr:20,cb:59,photo:false}];
+ s.mealLog=[{day:37,slot:1,items:['Kidney beans','Rice'],fe:4.7,pr:17,cb:76,photo:false},{day:37,slot:2,items:['Lentils (red or green)','Spinach (cooked)','Pearl millet flatbread'],fe:11.1,pr:20,cb:59,photo:false}];
  s.ledger=[
-  {d:37,w:'Daily Forge complete',k:'habit',x:5,c:2,n:1},{d:37,w:'Iron Plate',k:'habit',x:10,c:0,n:1},{d:37,w:'Plan Check (honest answer)',k:'care',x:5,c:0,n:1},{d:37,w:'Gyaan Card',k:'learn',x:5,c:0,n:1},
-  {d:36,w:'Thali Lab plate',k:'habit',x:40,c:4,n:1},{d:35,w:'Friday Boss win',k:'learn',x:30,c:3,n:1},{d:33,w:'Weekly Forge Goal',k:'habit',x:60,c:5,n:1},
+  {d:37,w:'Daily Forge complete',k:'habit',x:5,c:2,n:1},{d:37,w:'Iron Plate',k:'habit',x:10,c:0,n:1},{d:37,w:'Plan Check (honest answer)',k:'care',x:5,c:0,n:1},{d:37,w:'Fact Card',k:'learn',x:5,c:0,n:1},
+  {d:36,w:'Plate Lab plate',k:'habit',x:40,c:4,n:1},{d:35,w:'Friday Boss win',k:'learn',x:30,c:3,n:1},{d:33,w:'Weekly Forge Goal',k:'habit',x:60,c:5,n:1},
   {d:12,w:'Clinic follow-up visit',k:'care',x:300,c:30,n:1},{d:6,w:'Doctor\'s advice recorded',k:'care',x:100,c:10,n:1},{d:4,w:'Blood test (Test Code)',k:'care',x:300,c:30,n:1}];
- s.inbox=[{title:'Time for your plan.',text:'Tap Taken or Snooze.',kind:'plan',when:'Day 37 · 9:00 pm'},{title:'Friday Boss',text:'The Thakaan Rakshas is back. Ready?',kind:'play',when:'Day 35 · 8:30 am'}];
+ s.inbox=[{title:'Time for your plan.',text:'Tap Taken or Snooze.',kind:'plan',when:'Day 37 · 9:00 pm'},{title:'Friday Boss',text:'The Fog Beast is back. Ready?',kind:'play',when:'Day 35 · 8:30 am'}];
  S=s;S.queue=[];checkAll();S.queue=[];lastQ='';
 }
 const dLabelFor=(s,d)=>{const t=new Date(s.start+(d-1)*864e5);return `${DAYS[(t.getUTCDay()+6)%7]} ${t.getUTCDate()} ${MONTHS[t.getUTCMonth()]}`};

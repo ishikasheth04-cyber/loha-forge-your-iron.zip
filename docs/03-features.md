@@ -70,7 +70,7 @@ Inside each Power Hour:
 
 - **Plate builder**: foods filtered by diet, each with a household serving and approximate iron (mg), protein (g) and carbs (g). +/− portions (0 to 5). Live totals for iron, protein and carbs. No calories, ever.
 - **Meals you can make**: 10 recipes filtered by diet, each with ingredients, time, a vitamin C tip and approximate iron; tapping one fills the plate.
-- **Snap my plate**: camera or photo upload. Duplicate photos are refused. Claude identifies foods, estimates grams, iron, protein and carbs, flags tea or coffee with the meal (prompting a Chai Countdown), flags foods outside the user's diet, and gives one tip on adding iron or vitamin C. The user confirms ("Looks right · log this plate"); otherwise they edit using the builder.
+- **Snap my plate**: camera or photo upload. Duplicate photos are refused. Claude identifies foods, estimates grams, iron, protein and carbs, flags tea or coffee with the meal (prompting a Tea Timer), flags foods outside the user's diet, and gives one tip on adding iron or vitamin C. The user confirms ("Looks right · log this plate"); otherwise they edit using the builder.
 - Logging a plate stores items and nutrient estimates in `S.mealLog`, counts towards the Daily Forge Iron Plate, T11 and Triple Strikes. XP is the same whether the plate was picked or photographed (no extra reward for photos, so there is no incentive to fake them).
 
 Nutrient values in `FOOD` are approximate prototype values; replace with the Indian Food Composition Tables (IFCT 2017, NIN) before launch.

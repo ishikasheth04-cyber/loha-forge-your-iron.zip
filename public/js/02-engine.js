@@ -63,7 +63,7 @@ function forgeCheck(){
   d.bonus=true;S.streak++;S.best=Math.max(S.best,S.streak);S.cnt.forge++;S.w.forges++;if(done(5))S.cnt.forgeSinceT5++;
   gain(5,2,{self:true,fog:8,why:['Daily Forge complete','habit']});
   toast('Daily Forge done · Hot Streak '+S.streak+' days');
-  iggyLine('Daily Forge done. The fire holds, Lohar.');
+  iggyLine('Daily Forge done. The fire holds, Ironsmith.');
   S.chestIn--;
   if(S.chestIn<=0){S.chestIn=3+Math.floor(Math.random()*4);queue({k:'chest'})}
   if(S.comeback){S.comeback=false;badge('comeback')}
@@ -83,8 +83,8 @@ function tripleCheck(){
 function chaiDone(){
  if(!S.chai)return;const at=S.chai.slot;S.chai=null;S.cnt.chai++;
  const m=S.d.meals[at]||(S.d.meals[at]={});m.chai=true;
- gain(5,1,{self:true,fog:3,why:['Chai Countdown','habit']});iggyLine('Chai time! Your iron got its full hour.');
- notify('Chai time!','+5 XP. Enjoy it.','play');S.banner=null;
+ gain(5,1,{self:true,fog:3,why:['Tea Timer','habit']});iggyLine('Tea time! Your iron got its full hour.');
+ notify('Tea time!','+5 XP. Enjoy it.','play');S.banner=null;
  if(S.slot===at)tripleCheck();
 }
 
@@ -100,9 +100,9 @@ function endDay(){
  if(S.plan.on){S.plan.supply=Math.max(0,S.plan.supply-1)}
  if(S.examLeft>0)S.examLeft--;
  S.day++;S.slot=0;
- S.d={plate:false,nashta:false,gyaan:false,bonus:false,meals:{},plan:false,rule:'',gyaanI:S.day%GYAAN.length,nashtaAm:false};
+ S.d={plate:false,nashta:false,gyaan:false,bonus:false,meals:{},plan:false,rule:'',gyaanI:S.day%FACT.length,nashtaAm:false};
  // approvals land overnight
- S.pending.forEach(p=>{notify('Parent approved','Your '+p+' code is ready in the Bazaar.','play')});S.pending=[];
+ S.pending.forEach(p=>{notify('Parent approved','Your '+p+' code is ready in the Shop.','play')});S.pending=[];
  if(wd()===0)endWeek();
  const t=dateOf(S.day);
  if(t.getUTCDate()===1||t.getUTCMonth()!==S.camp.m){S.camp={m:t.getUTCMonth(),done:[],finished:S.camp.finished};notify(CAMPAIGNS[t.getUTCMonth()],'This month\'s campaign has started. Four tasks, 150 XP and 50 coins.','play')}
@@ -113,7 +113,7 @@ function endDay(){
  if(S.bookedRe&&S.day===S.bookedRe-1)notify('Appointment','Retest tomorrow at 10 am. Carry your slip.','care');
  if(S.plan.on&&S.plan.supply===3)notify('Refill reminder','Your plan supply is running low. Visit your pharmacist.','care',{go:'plan'});
  if((S.day-1)%91===0){S.season=(S.season||1)+1;S.sxp=0;S.claims={flame:S.claims.flame};notify('New Season Pass','Season '+S.season+' has begun: 30 fresh tiers of rewards.','play',{go:'quests'})}
- if(wd()===4)notify('Friday Boss','The Thakaan Rakshas is back. Ready?','play',{go:'boss'});
+ if(wd()===4)notify('Friday Boss','The Fog Beast is back. Ready?','play',{go:'boss'});
 }
 function endWeek(){
  const w=S.w;let msg='';
@@ -132,7 +132,7 @@ function advance(){
 function slotNotes(){
  const s=S.slot;if(!S.pledge)return;S.d.nudges=S.d.nudges||0;
  if(s<3){
-  if(S.examLeft<=0&&S.d.nudges<3&&!meal().plate&&!meal().nimbu&&++S.d.nudges)notify('Power Hour',SLOTS[s][0]+' done? Log your plate and start your Chai Countdown.','play',{go:'meal'});
+  if(S.examLeft<=0&&S.d.nudges<3&&!meal().plate&&!meal().nimbu&&++S.d.nudges)notify('Power Hour',SLOTS[s][0]+' done? Log your plate and start your Tea Timer.','play',{go:'meal'});
   if(Math.random()<0.3&&S.examLeft<=0&&!S.paused){const q=BOSSQ[Math.floor(Math.random()*BOSSQ.length)];S.flash={q,ans:null,coins:5+Math.floor(Math.random()*16)}}
  }else{
   if(!S.d.bonus&&S.streak>0&&S.examLeft<=0&&!junior()&&S.d.nudges<3)notify('Streak reminder','Your Hot Streak is at '+S.streak+' days. One quick Forge keeps it lit.','play',{go:'daily'});

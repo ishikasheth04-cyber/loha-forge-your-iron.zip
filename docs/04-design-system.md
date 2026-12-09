@@ -15,7 +15,7 @@ Mood: warm, playful and calm about care. Light cream ground, pastel cards, frien
 | `--red` / `--redt` | #D93A45 / #FBE3E4 | Care: Care Quest, plan, reminders, Help Now, danger |
 | `--gold` / `--goldt` / `--goldk` | #F2B632 / #FFF2CC / #8A5F00 | Rewards: coins, XP pills, Power Hour, badges |
 | `--teal` / `--tealt` | #1F8F85 / #D9F2EE | Done, verified, healthy habits |
-| `--fog` / `--fogt` / `--fogk` | #8B7FA3 / #ECE8F3 / #5A4E72 | The Thakaan, boss, locked or hidden items, Junior mode |
+| `--fog` / `--fogt` / `--fogk` | #8B7FA3 / #ECE8F3 / #5A4E72 | The Fatigue Fog, boss, locked or hidden items, Junior mode |
 
 Colour is never the only signal: every state also has a word (Done, Verified, Locked) or icon.
 
@@ -43,7 +43,7 @@ Colour is never the only signal: every state also has a word (Done, Verified, Lo
 ## Mascots and art (inline SVG in `01-art-and-data.js`)
 
 - `iggy(size)`: ember flame-shaped bean with face; guide and avatar.
-- `fogArt(size)`: violet cloud with sleepy face; the Thakaan and the boss (scales down as HP drops).
+- `fogArt(size)`: violet cloud with sleepy face; the Fatigue Fog and the boss (scales down as HP drops).
 - `happy(size)`: teal bean; success states.
 - `piece(key, on, size)`: Helmet, Chestplate, Gauntlets, Shield silhouettes, grey until forged.
 

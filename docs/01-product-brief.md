@@ -28,7 +28,7 @@ Only the people the care needs take part: the **lab team** (Test Code), the **do
 
 ## What the game is
 
-You are a **Lohar**. The **Thakaan** fog has settled on you. **Iggy**, a spark from the forge, guides you. Every real step forges a piece of your **Iron Armour** across four Acts:
+You are a **Ironsmith**. The **Fatigue Fog** fog has settled on you. **Iggy**, a spark from the forge, guides you. Every real step forges a piece of your **Iron Armour** across four Acts:
 
 | Act | Name | Piece | Suggested days |
 | --- | --- | --- | --- |
@@ -37,7 +37,7 @@ You are a **Lohar**. The **Thakaan** fog has settled on you. **Iggy**, a spark f
 | 3 | Fuel It | Gauntlets | 1 to 90 (habits) |
 | 4 | Beat It | Shield | 60 to 90 |
 
-Quests arrive at meal times (Power Hours), daily (Daily Forge), weekly (Friday Boss, Weekly Forge Goal, Thali Lab, check-in), monthly (campaigns) and across the programme (Season Pass, Armour Day).
+Quests arrive at meal times (Power Hours), daily (Daily Forge), weekly (Friday Boss, Weekly Forge Goal, Plate Lab, check-in), monthly (campaigns) and across the programme (Season Pass, Armour Day).
 
 ## What the game never does
 
@@ -53,7 +53,7 @@ Quests arrive at meal times (Power Hours), daily (Daily Forge), weekly (Friday B
 | Testing uptake (verified tests ÷ players) | 70% within 30 days |
 | Follow-up completion (Clinic Codes ÷ advised) | 60% within 30 days of advice |
 | Retest completion (retests ÷ advised) | 60% by day 90 |
-| Tea-timing habit (Chai Countdowns per active player per week) | 3 or more by week 6 |
+| Tea-timing habit (Tea Timers per active player per week) | 3 or more by week 6 |
 | Core-fact mastery (quiz average on 12 core facts) | 80% by week 8 |
 | Programme completion (Armour Day ÷ players) | 40% by day 120 |
 | Clinical change | Measured only by doctors in an ethics-approved study; never shown in the game |

@@ -37,7 +37,7 @@ const fmtWeight=(kg)=>`${Math.round(+kg*10)/10} kg · ${Math.round(+kg*2.20462)}
 sc.profile=()=>{const p=S.P;const a=ageNow();const onb=!S.pledge;
  const ageMsg=a===null?'':a<14?'<b style="color:var(--red)">LOHA is for ages 14 and up.</b> Please ask a doctor about care for younger children.':a<18?'<b style="color:var(--fogk)">Under 18: Junior mode turns on.</b> A parent or guardian gives consent and gets care reminders.':'Adult mode.';
  const mism=p.dob&&p.age&&Math.abs(ageNow()-(+p.age))>0;
- return `${onb?'':`<button class="back" ${A('tab','me')}>‹ Me</button>`}<span class="tag" style="color:var(--emb)">${onb?'TASK T1 · CREATE YOUR LOHAR':'PERSONAL INFORMATION'}</span><h1 class="t">About you</h1>
+ return `${onb?'':`<button class="back" ${A('tab','me')}>‹ Me</button>`}<span class="tag" style="color:var(--emb)">${onb?'TASK T1 · CREATE YOUR IRONSMITH':'PERSONAL INFORMATION'}</span><h1 class="t">About you</h1>
  <p class="mut" style="margin:0">Private to you${junior()?' and the parent who gives consent':''}. LOHA never shows this to anyone else, and never uses weight or height for scores, rankings or BMI.</p>
  <div class="card" style="display:grid;gap:10px">
  <label><b>Your name</b><input class="f" id="nm" maxlength="30" value="${esc(S.name)}" placeholder="As it appears on your lab report" autocomplete="off" style="margin-top:6px"></label>
@@ -138,7 +138,7 @@ function plateHTML(){const q=S.plateQ;const t=plateTot(q);const list=FOOD.filter
  <button class="btn sm" style="margin-top:8px;width:100%" ${A('plate')} ${Object.values(q).some(x=>x>0)?'':'disabled'}>Log my plate</button>`}
 function photoHTML(){const p=S.photo;if(p.err)return `<div class="card" style="margin-top:8px;font-size:13px">${esc(p.err)}</div>`;
  return `<div class="card" style="margin-top:8px;display:grid;gap:6px;background:var(--tealt);border:none"><div class="row">${p.thumb?`<img src="${p.thumb}" alt="" style="width:56px;height:56px;border-radius:12px;object-fit:cover">`:''}<div class="sp"><b>AI sees: ${esc((p.items||[]).map(i=>i.name+(i.grams?' ('+i.grams+' g)':'')).join(', ')||'no food')}</b><div class="mut" style="font-size:12px">Estimate: iron ${esc(p.iron_mg??'?')} mg · protein ${esc(p.protein_g??'?')} g · carbs ${esc(p.carbs_g??'?')} g</div></div></div>
- ${p.tea_or_coffee?`<div style="font-size:12.5px;color:var(--red)">Tea or coffee spotted with the meal: start a Chai Countdown and enjoy it an hour later.</div>`:''}${p.diet_conflicts&&p.diet_conflicts.length?`<div style="font-size:12.5px;color:var(--red)">Not in your diet: ${esc(p.diet_conflicts.join(', '))}</div>`:''}${p.tip?`<div style="font-size:12.5px">${esc(p.tip)}</div>`:''}
+ ${p.tea_or_coffee?`<div style="font-size:12.5px;color:var(--red)">Tea or coffee spotted with the meal: start a Tea Timer and enjoy it an hour later.</div>`:''}${p.diet_conflicts&&p.diet_conflicts.length?`<div style="font-size:12.5px;color:var(--red)">Not in your diet: ${esc(p.diet_conflicts.join(', '))}</div>`:''}${p.tip?`<div style="font-size:12.5px">${esc(p.tip)}</div>`:''}
  ${p.is_food?`<button class="btn sm" style="width:100%" ${A('photoLog')}>Looks right · log this plate</button>`:''}</div>`}
 async function handleMealPhoto(file){
  if(!file)return;S.busy='Looking at your plate…';S.photo=null;render();
